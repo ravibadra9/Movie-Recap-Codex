@@ -7,17 +7,20 @@ Use this checklist separately inside each private part directory and inside asse
 - [ ] P2 Map every narration section to source times. Check identities, speaker and listener by ear and image, location, motive, chronology, ambiguity and callbacks. Resolve contradictions against the film.
 - [ ] P3 Check each planned action, prop, reveal and reaction. Distinguish stories told on camera from actions actually shown. Rewrite unsupported details. Check the first three minutes line by line.
 - [ ] P4 Review the script as a new viewer. Check hook, title, names, timing, voice audition, pronunciation, music plan and permissions. Resolve problems before editing.
+- [ ] P5 Before recording or cutting, map when the main action starts, each new visual beat and the later payoff. Log repetition risks, cuts and intentional holds in the plan.
 
 ## After editing
 - [ ] E1 Probe the rendered part or joined review MP4. Decode through the end, verify A/V duration, shot lengths, black frames, unexpected freezes, repeated frames and dropped frames.
 - [ ] E2 Inspect cut starts, middles, ends and internal cuts. Check the first three minutes closely for stray frames, credits, wrong characters, text and flashbacks. Check action timing against spoken words.
 - [ ] E3 Compare the exported narration to the script, separately from the source fact check. Check joins, voice changes, pauses, clipping, music levels and speaker identity.
 - [ ] E4 Record issues, fixes and retests with timestamps. Verify script and timing files against this exact export. Recheck the ending and every changed boundary.
+- [ ] E5 Inspect source overlaps and visually similar shots across the entire timeline, including joins. Record time ranges and editorial decisions. Check the opening muted for visible progression.
 
 ## Human-style AI review
 - [ ] A1 Watch consecutive windows of the exported visuals with the full corresponding audio. Log each window in seconds with start, end and a specific note covering sight and sound. Include the last fraction of a second. Disclose sampling.
 - [ ] A2 Judge the story as a first-time viewer. Check who did what, why, emotional pacing, transitions, continuity, suspense and payoff. Revisit doubtful moments at higher temporal resolution.
 - [ ] A3 Resolve all findings and rebuild affected parts and repeat the full joined AI review after any edit. Withhold delivery on gaps, uncertainty about required checks or open issues.
+- [ ] A4 Record where the viewer sees the story advance, any justified returns or slow beats, and what could be removed. Retest fixes and make sure callbacks still make sense.
 
 Run the checker with pre before editing. After each internal render run bind followed by the media path. Binding a changed export clears E and A checks and windows. Run post before playback, then final before delivery, both followed by the MP4 path. For each issue in issues use a description, status fixed and a retest note. Keep review.json and evidence local. The checker verifies records and file identity. The reviewer must still inspect and assess the content.
 

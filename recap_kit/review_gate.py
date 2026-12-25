@@ -1,7 +1,7 @@
 import hashlib,json,sys,subprocess
 from pathlib import Path
 p=Path('review.json')
-keys=[k+str(n+1) for k,m in [('P',4),('E',4),('A',3)] for n in range(m)]
+keys=[k+str(n+1) for k,m in [('P',5),('E',5),('A',4)] for n in range(m)]
 def blank():return dict(status='pending',evidence='',note='')
 def need(ok,msg):
     if not ok: raise SystemExit('BLOCKED '+msg)
@@ -20,6 +20,7 @@ r=json.loads(p.read_text(encoding='utf-8-sig'))
 def check(stage):
     for k in keys:
         if k[0]!=stage:continue
+        need(k in r['checks'], k+' requires a new review entry')
         item=r['checks'][k]
         f=Path(item['evidence'])
         need(item['status']=='pass' and len(item['note'].strip())>=20 and not f.is_absolute() and f.resolve().is_relative_to(Path.cwd()) and f.is_file() and f.stat().st_size>0 and f.resolve()!=p.resolve(),k)
@@ -30,7 +31,7 @@ if mode!='pre':
     if mode=='bind':
         if h!=r.get('sha256'):
             r.update(sha256=h,windows=[])
-            for k in keys[4:]:r['checks'][k]=blank()
+            for k in keys[5:]:r['checks'][k]=blank()
             save()
         sys.exit()
     need(h==r.get('sha256'),'export changed')
