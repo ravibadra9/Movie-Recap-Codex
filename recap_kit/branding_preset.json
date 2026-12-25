@@ -1,0 +1,83 @@
+{
+  "channel_name": "CHANNEL NAME",
+  "handle": "@yourhandle",
+  "colors": {
+    "accent": "0xF5C518",
+    "white": "0xFFFFFF",
+    "dark": "0x0B0B0F"
+  },
+  "fonts": {
+    "bold": "C\\:/Windows/Fonts/arialbd.ttf"
+  },
+  "canvas": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "crop_source_watermark": 0.93
+  },
+  "title_card": {
+    "duration": 4.5,
+    "line1": "{MOVIE}",
+    "line2": "{YEAR}  -  FULL MOVIE RECAP",
+    "line3": "{CHANNEL}",
+    "bg_blur": 22,
+    "bg_darken": -0.35
+  },
+  "intro_card": {
+    "style": "rockwell_yellow",
+    "name_font": "C\\:/Windows/Fonts/ROCKEB.TTF",
+    "name_size": 135,
+    "name_color": "0xF5C518",
+    "role_font": "C\\:/Windows/Fonts/segoeuib.ttf",
+    "role_size": 44,
+    "zoom_per_frame": 0.0006,
+    "zoom_max": 1.08,
+    "duration_min": 2.2
+  },
+  "watermark": {
+    "text": "{CHANNEL}",
+    "size": 30,
+    "opacity": 0.45,
+    "x": "w-tw-48",
+    "y": 40
+  },
+  "grade": {
+    "contrast": 1.08,
+    "saturation": 1.1,
+    "gamma": 0.97,
+    "shadows_rgb": [
+      -0.03,
+      0.0,
+      0.05
+    ],
+    "highlights_rgb": [
+      0.05,
+      0.01,
+      -0.05
+    ],
+    "sharpen": 0.35,
+    "grain": 5,
+    "vignette": "PI/6"
+  },
+  "transition": {
+    "type": "fade",
+    "duration": 0.3,
+    "scene_dip_black": 0.2
+  },
+  "annotation": {
+    "box_color": "0xF5C518",
+    "box_thickness": 5,
+    "label_size": 34,
+    "label_bg": "black@0.65"
+  },
+  "end_card": {
+    "duration": 5,
+    "line1": "SUBSCRIBE",
+    "line2": "for more movie recaps",
+    "line3": "{CHANNEL}"
+  },
+  "rules": {
+    "only_where_needed": true,
+    "voiceover_permission": "granted in advance by user (2026-12-21): generate without asking, but state the credit cost afterwards"
+  }
+}

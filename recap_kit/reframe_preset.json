@@ -1,0 +1,21 @@
+{
+  "default": "clean_tracking_v1",
+  "reference": "tracking-reference.txt",
+  "face_detector": "YuNet",
+  "input_size": [480,270],
+  "confidence": 0.65,
+  "sample_every_frames_at_25fps": 6,
+  "max_anchor_jump_px": 100,
+  "smoothing_frames_at_25fps": 21,
+  "target_face_height": 0.74,
+  "zoom_target_bounds": [1.04,1.24],
+  "fallback_zoom_target": 1.07,
+  "zoom_travel": 0.035,
+  "easing": "cosine",
+  "flip": "selective after continuity review",
+  "stretch": false,
+  "preserve_timing": true,
+  "encoder": "h264_nvenc",
+  "preset": "p4",
+  "cq": 18
+}

@@ -1,0 +1,24 @@
+frames=[];track=[]
+  for k in range(n):
+   ok,f=v0.read();assert ok
+   frames.append(c.cvtColor(f,c.COLOR_BGR2GRAY))
+   if k%6==0:
+    faces=det.detect(c.resize(f,(480,270)))[1]
+    if faces is not None and len(faces)==1:
+     x,y,w,h=faces[0,:4];track.append((k,(x+w/2)/480,(y+h/2)/270,h/270))
+  v0.release()
+  locked=len(track)>=max(2,n//12) and np.ptp(np.array(track)[:,1])<.32
+  if locked:
+   u,x,y,h=np.array(track).T
+   sm=lambda a:np.convolve(np.pad(np.interp(range(n),u,a),10,mode='edge'),np.ones(21)/21,'valid')
+   xx,yy=sm(x),sm(y)
+  for k,f in enumerate(frames):
+   q=.5-.5*math.cos(math.pi*k/n)
+   if (j+i)%2:q=1-q
+   z=(min(1.19,max(1.045,.70/max(h))) if locked else 1.07)-.035+.035*q
+   ax=np.clip(.5+1.55*(xx[k]-.5),.05,.95) if locked else .34+.32*q
+   ay=np.clip(.5+1.35*(yy[k]-.45),.05,.95) if locked else .5
+   W,H=round(1920/z),round(1080/z);X,Y=round((1920-W)*ax),round((1080-H)*ay)
+   out=c.resize(f[Y:Y+H,X:X+W],(1920,1080))
+   if out.mean()<6:out=frames[max(0,k-8)]
+   p.stdin.write(memoryview(out))

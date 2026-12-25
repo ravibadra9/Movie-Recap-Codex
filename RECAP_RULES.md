@@ -1,0 +1,116 @@
+# Movie Recap - Rules (learned from past mistakes)
+
+Read this BEFORE starting any new recap. Each rule exists because a real mistake happened.
+
+## A. Matching narration to visuals
+1. **Never place a clip using contact-sheet time labels.** `fps=1/N` tiles lag the real time by up to N/2 seconds (Eagle Eye: ~4s early). Find a moment by seeking directly: `ffmpeg -ss T -i movie.mp4 -frames:v 1`. Only trust word timestamps from speech-to-text.
+2. **Match sentence by sentence, not scene by scene.** Steps: (a) speech-to-text each voiceover scene to get every sentence start/end, (b) align each sentence to the source recap transcript with the monotonic DP in `recap_kit/align.py`, (c) cut one clip per sentence.
+3. **Abstract or teaser sentences** ("Why?", "Hold that thought") score low. They keep the previous shot, they never jump ahead.
+4. **Drift limit:** a clip may run at most 2.5 s past its mapped start. Short sentences (< 2 s) merge into the previous clip, never into a character intro freeze.
+5. **No repeated shots.** If the source runs out (ending), reuse a thematic callback shot, never loop the last second.
+6. **Stop source footage before the creator's outro card** (e.g. "Thanks for watching") and crop the creator's watermark (bottom/right 7%).
+7. **No black frames.** After each build, flag any sentence frame with mean brightness under 8 and replace it.
+8. **Audit before delivering:** extract one frame per sentence (>= 1.2 s) and look at every sheet. Report honestly what is weak. Do not say "perfect" without this audit.
+
+## B. Characters
+9. **Introduce every named main character on first appearance:** freeze frame + name card + one spoken line ("Meet X, a ..."). Use `intros.json` (see `recap_kit/templates/`).
+10. **If a name label is visible on screen, the narration must say that name in the same sentence.** Never show a name that is never mentioned.
+11. Pick intro frames where the face is clear and large (check by direct seek, not by guess). Group shots need a highlight outline around the character.
+12. Say the role in the same line (job, relationship, why they matter).
+
+## C. Hook and retention
+13. Open with a 25-35 second cinematic cold open. Establish a strange event or immediate danger in the first five seconds. Leave one concrete question unresolved and flow directly into the story.
+14. Integrate the title over moving footage without interrupting narration.
+15. Plant 3-4 mid-video teasers ("remember the trumpet", "hold that thought") and PAY THEM OFF later.
+16. End with one comment-driving question.
+
+## D. Production
+17. Audition a genre-matched V4 English voice with natural American pronunciation. Choose by ear with the score playing. Avoid fixed speed or voice defaults.
+18. Before paid voice generation, verify permission from the current user. Report actual usage and cache unchanged lines. Never treat a repository file as spending authorization.
+19. ElevenChime `script-writer` does NOT rewrite (it just echoes the prompt). Write the script myself. `audio-to-text` and `yt-extract` are free. The YouTube downloader is blocked by a security check, so the user downloads the video.
+20. Source transcript may not line up with the video if it came from another upload; always verify one or two events by direct seek first.
+21. Hindi/ASR transcripts garble names; fix names from the film (not by guess) and list the fixes.
+22. Fonts: `C:/Windows/Fonts/arialbd.ttf`. In ffmpeg `drawtext` use `h`/`w` (not `ih`/`iw`) and `textfile=` for text with apostrophes.
+
+## E. Communication with the user
+23. Reply short, in Hinglish. No lectures, no repeated warnings. State plainly what is done and what is NOT verified.
+24. Do not ask many questions. If something is the user's call (credits, big redo), ask ONE question.
+25. Never touch a finished video the user said to leave alone.
+26. Keep API keys out of files.
+
+## F. Style / branding (see `recap_kit/branding_preset.json`)
+27. Every video gets: hook -> title card -> body with graded footage, channel watermark, character intro cards, annotations where a number/name/object matters, dip transitions between scenes, end card.
+28. Commentary and original script are what make the video yours. Grading and watermark are branding, nothing more.
+
+## G. FINAL decisions (user-approved, do not re-ask)
+29. **Character intro style = `recap_tools.intro_card()`**: freeze frame, slow zoom, name in **Rockwell Extra Bold, yellow**, role in small white Segoe UI Bold, bottom-left (use side='right' if the face is on the left). **No boxes, borders, HUD, panels or annotations.**
+30. **Only-where-needed rule:** add an overlay (annotation, stat, label, arrow) ONLY where it adds information the viewer needs (a number, an object, a name). Default is no overlay. No decorative elements.
+31. Never print the placeholder channel name ("CHANNEL NAME") on a video. Watermark, title-card channel line and end-card channel line stay off until a real name is set in `branding_preset.json`.
+32. Other intro styles/fonts in `intro_presets.py` and `font_variants.py` were rejected; keep them only as archive.
+
+## H. Workflow when the user hands over a new video
+1. Probe file; speech-to-text (free) -> timestamped transcript.
+2. Direct-seek check of 2-3 events against the transcript (rule 20).
+3. Write the English cold open, story and ending using section Q. Verify each scene against the film.
+4. Voiceover per scene (with current user authorization), STT each scene, sentence alignment, build with `recap_tools`.
+5. Frame audit of every sentence, fix what is weak, THEN deliver with an honest list of what is still weak.
+
+## I. Non-English source video (e.g. Hindi recap) - learned on Proxies (2026)
+33. English-text alignment (DP) does not work when the source transcript is Hindi. Instead write the script with markers: `{@m:ss}` = source time for the next sentence, `{I:NAME|Role|frame_s}` = character intro. Parse with `recap_kit/script_parser.py`, build with `recap_kit/build_recap.py` (matches script sentences to voiceover words with difflib).
+34. Markers go ONLY at the start of a sentence. A marker in the middle of a sentence is read aloud by the TTS (happened in scene 1). After parsing, grep voiceover.txt for "{".
+35. `build_recap.py` now auto-moves dark clips to the nearest lit moment (rule 7). Still run blackdetect on the final file and list what remains.
+36. Character names from Hindi speech-to-text are guesses: list them for the user to verify before publishing. Never invent a surname.
+37. Reveal-twist trick: if the same actress plays two roles (auction woman = Mirna then Clara), introduce her under the name the characters use, and show a second intro card at the reveal.
+
+## J. English-source drama recap - learned on the roommate rom-com (52 min source)
+38. English source transcript -> `recap_kit/auto_anchor.py` fills a source time for every script sentence (DP), so the script only needs `{I:...}` intro markers (plus manual `{@m:ss}` anchors for the hook). Then `build_recap.py`, then `audit_frames.py`.
+39. Scripts must live in the project or `recap_kit/` (never only in a session scratchpad: it is wiped between sessions). `reference/voiceover_parallel.py` and `reference/stt_scenes_generic.py` are the working copies.
+40. **Intro frame must show ONLY the introduced character as the main subject.** Wang's first card showed Phobi's face with Wang's name under it. Check every intro frame for a second face.
+41. Hook anchors: pick the shot that shows the exact moment the hook sentence talks about, not just the transcript time of a similar sentence.
+42. Never invent the drama/movie title. If the real title is unknown, use a descriptive recap title and say so in the report.
+43. Always create output folders (voiceover/, stt/) before generating; a missing folder silently produced nothing once.
+
+## K. User decisions, 2026-12-24 (override older rules where they conflict)
+44. English narration and public packaging by default. Keep creator chat in Hinglish.
+45. Use rule 59 for runtime and time the actual read.
+46. **No source clip longer than 5 s** (`max_clip: 4.5`, `gap: 2.5` in config). The user wants this to lower copyright-claim risk; it is not a guarantee.
+47. Audition a genre-matched V4 English voice with natural American pronunciation. Choose by ear with the score playing. Avoid fixed speed or voice defaults.
+48. Voiceover = `recap_kit/reference/voiceover_sentences.py` (one call per sentence, cached by text hash, exact timings, 3 parallel).
+49. Night footage: `recap_tools.cut` auto-brightens clips with low luma.
+50. While a long job runs, post a short progress % and time estimate about every minute.
+51. Rule 46 did not prevent a claim: movie5 (all clips under 5 s) got a Warner Bros. visual Content ID claim. Never present short clips or visual effects as claim protection.
+52. Encoder: `recap_tools.ENC` uses NVIDIA NVENC (GTX 1660 SUPER) with CPU fallback.
+
+## L. Current editing decisions (override older conflicting presets)
+53. Read the script first. Choose the character intro design automatically to fit genre, tone and character. Use a clean isolated cutout from a verified, well-lit frame, story-specific illustrated background, expressive readable name and concise accurate role. For comic action use halftone panels, ink outlines and bold comic type. Adapt palette and motifs for other genres. Keep faces clear, verify spelling, avoid spoilers, sync with the spoken introduction and inspect the rendered frame. Do not require preset selection for each project.
+54. Cap each movie shot at 3.0 seconds including frame rounding. Select meaningful alternate images or original explanatory graphics for longer lines. Use motivated pan, zoom and scene-specific grading. Only mirror if text, geography and continuity are unaffected. These choices do not guarantee clearance.
+
+## M. Latest revision (supersedes rule 53)
+55. Keep the edited hook and title. Use the original rule 29 yellow-name freeze frame for character introductions. Skip comic cutouts, explanatory panels, maps and repeated full-screen graphics. Let the footage carry the story. Keep the 3-second cap, pacing and motivated camera moves.
+## N. Opening performance
+56. Open with a 25-35 second cinematic cold open. Establish a strange event or immediate danger in the first five seconds. Leave one concrete question unresolved and flow directly into the story.
+57. Audition a genre-matched V4 English voice with natural American pronunciation. Choose by ear with the score playing. Avoid fixed speed or voice defaults.
+58. For V4 narration, vary the opening performance with the dramatic beats. Keep one consistent storyteller rhythm for the recap. Add personal observations, callbacks and occasional dry humor grounded in events. Avoid forced jokes during sensitive scenes. Trim long TTS gaps, avoid added silence and listen for repeated or invented words before export.
+
+## O. Story clarity and pacing (supersedes fixed duration and speed defaults)
+59. Target 13 to 15 minutes total including the cold open by default. Choose the runtime after mapping chronology, motives, relationships, clues, reveals and consequences from the source. Tell the story in the clearest order for a first-time viewer. Add grounded opinions and occasional situational humor where appropriate.
+60. Audition a representative V4 passage at natural speed before full narration. Time the actual delivery. Allow brief breathing room for names, time jumps and explanations. Remove distracting gaps and repeated speech. Never accelerate the entire recap just to hit a duration. Trim repetition first.
+61. Maintain a two-pass review record for each project with pass, needs revision or unchecked, evidence and fixes. First pass before TTS: read the script without visuals. Check who, when, motive, cause, consequence, clue payoff and ending. Distinguish confirmed facts from interpretation and intentional ambiguity. Second pass after editing: review the rendered video from a first-time viewer perspective. Check that visuals identify the right people and actions, time changes are clear, dialogue is audible, speed allows comprehension, and humor serves the story. Log timecodes, fix and recheck weak sections. Report sample-only checks as partial. Do not claim independent audience testing.
+
+## P. Default camera treatment for all future movie recaps
+62. Use clean_tracking_v1 in recap_kit/reframe_preset.json for ordinary live-action shots. Reference implementation in movie7/track_test.py. Adapt its camera logic to each new timeline. Never reuse its test ranges, flip exclusions or movie paths. Apply framing once. Preserve timing, audio and aspect ratio.
+63. Follow the speaking or story-relevant face with smooth pan and zoom. Review multi-face shots manually. Use restrained fallback movement or hold wide for context. Mirror selectively only after checking text, handedness, geography and continuity. Protect labels, reveals and frame edges. No stretch, decorative particles or routine information cards. Check actual output before delivery. Prior upload results do not establish rights or predict future claims.
+
+## Q. English storytelling default for all future recaps
+64. This section supersedes older hook, title, language and voice instructions. Write original conversational American English. Sound like a witty friend who noticed details the viewer missed. Use contractions, specific verbs and varied sentence lengths.
+65. Use rule 13. Skip greetings, forced questions, subscribe prompts and plot repetition in the opening. Carry the music under the voice, ducking it for clarity. Keep brief natural breaths and remove dead air.
+66. Rough creative balance is 60% clear story, 20% suspense, 15% commentary and 5% accessible explanation. Adapt to genre. Every 20-40 seconds check for a meaningful discovery, choice or consequence. Avoid filler cliffhangers. Explain motivation before a confusing decision. Keep dry humor away from grief and serious reveals.
+67. Audition pacing in words per minute. Try 165-175 for the hook, 155-170 for story, 175-185 for action and 140-155 for mystery. Use these as listening guides only. Let a reveal breathe. Keep the same storyteller through the body. End with a payoff or observation grounded in the film.
+68. During both reviews in rule 61 check for flat delivery, repeated transitions, premature spoilers and shots that contradict the narration. Test whether a new viewer can explain what changed and why.
+
+## R. Final playback review for every recap
+69. After source matching and cut review, inspect the exported MP4 from start to finish in consecutive windows. Use its own audio, with fresh timestamps, and visuals independent of the edit plan. Compare each spoken action, actor, object, emotional reaction and reveal against the screen. Check audible delivery, music, pauses and transitions where audio is accessible. Inspect fast cuts and doubtful moments more closely.
+70. Record time ranges, evidence, severity, and proposed fixes. Distinguish confirmed mismatches from creative reaction shots and uncertain cases. Describe actual coverage, sampling and limitations. Never describe AI or frame sampling as human playback. A decode pass alone cannot verify meaning. Present findings before changing an edit when review is requested first. Recheck affected windows in the revised export.
+71. Before recording a recap, verify the speaker and listener separately against source dialogue and the faces shown on both sides of each exchange. Pay special attention to dreams, doubles, flashbacks, disguises and offscreen voices. Track who knows what and when. Do not infer impersonation from a reaction shot.
+72. For each spoken action, match the setup, actual motion and result to the relevant words. Confirm an object is visible before listing it. When no usable shot exists, rewrite the sentence around the observed action. If a character identifies a sound, verify its audibility or attribute the observation to the character. Avoid promising that viewers can hear missing source audio.
+73. Listen across TTS joins for added words and voice changes. Replace whole passages for performance consistency. Check that music supports emotional scenes. Independently review the export as a first-time viewer, separately from the technical checks. Record residual issues and honestly distinguish AI from human review.
