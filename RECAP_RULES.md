@@ -53,7 +53,7 @@ Read this BEFORE starting any new recap. Each rule exists because a real mistake
 2. Direct-seek check of 2-3 events against the transcript (rule 20).
 3. Write the English cold open, story and ending using section Q. Verify each scene against the film.
 4. Voiceover per scene (with current user authorization), STT each scene, sentence alignment, build with `recap_tools`.
-5. Frame audit of every sentence, fix what is weak, THEN deliver with an honest list of what is still weak.
+5. Audit every sentence, fix weak sections and proceed to sections R and S before delivery.
 
 ## I. Non-English source video (e.g. Hindi recap) - learned on Proxies (2026)
 33. English-text alignment (DP) does not work when the source transcript is Hindi. Instead write the script with markers: `{@m:ss}` = source time for the next sentence, `{I:NAME|Role|frame_s}` = character intro. Parse with `recap_kit/script_parser.py`, build with `recap_kit/build_recap.py` (matches script sentences to voiceover words with difflib).
@@ -114,3 +114,10 @@ Read this BEFORE starting any new recap. Each rule exists because a real mistake
 71. Before recording a recap, verify the speaker and listener separately against source dialogue and the faces shown on both sides of each exchange. Pay special attention to dreams, doubles, flashbacks, disguises and offscreen voices. Track who knows what and when. Do not infer impersonation from a reaction shot.
 72. For each spoken action, match the setup, actual motion and result to the relevant words. Confirm an object is visible before listing it. When no usable shot exists, rewrite the sentence around the observed action. If a character identifies a sound, verify its audibility or attribute the observation to the character. Avoid promising that viewers can hear missing source audio.
 73. Listen across TTS joins for added words and voice changes. Replace whole passages for performance consistency. Check that music supports emotional scenes. Independently review the export as a first-time viewer, separately from the technical checks. Record residual issues and honestly distinguish AI from human review.
+
+## S. Final delivery requires human playback
+74. This section overrides earlier delivery instructions. Keep working renders internal unless the creator explicitly requests a preview. Never send a draft as the finished MP4 or ask the creator to find routine editing mistakes.
+75. Complete both AI reviews and the consecutive audiovisual review in section R. Check the actual exported sound and moving images together, including transitions. Log gaps and uncertainties. Frame sheets, automatic transcription, decoding and technical checks alone cannot pass this review.
+76. A human reviewer must watch and listen to the entire export from beginning to end at normal speed. Record the reviewed file version or hash, coverage, findings and actual human confirmation locally. An AI cannot provide that confirmation. Never send a video to an outside reviewer without explicit authorization.
+77. Apply review corrections before delivery, including scene timing, speaker identity, continuity, pronunciation, pauses and music balance. Re-render, verify all changed sections and their transitions, and repeat full playback on the revised file. Any edit invalidates earlier approval. Release only the exact version that passed both AI checks and human playback with all required fixes closed.
+78. If a required review cannot be completed, finish all available checks and corrections, record what remains, and report the blocker briefly. Withhold the final link and any claim that the video is ready. Only the creator can explicitly change this delivery requirement.
