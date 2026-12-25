@@ -23,5 +23,8 @@ else:
             for exe in (base/'Packages').glob('Gyan.FFmpeg_*/**/ffmpeg.exe'):
                 os.environ['PATH'] += os.pathsep + str(exe.parent)
 run(python, 'check.py', *args)
-run(python, '-m', 'pip', 'check')
+if Path(python).parent.parent == root/'.venv':
+    run(python, '-m', 'pip', 'check')
+else:
+    print('No project environment yet. Checking imports only. Run Setup.cmd to install and validate the isolated environment.')
 run(python, '-c', 'import numpy, cv2, faster_whisper, scipy, soundfile, PIL; print("Library imports OK")')
