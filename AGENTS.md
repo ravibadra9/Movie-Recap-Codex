@@ -12,3 +12,6 @@ When the user sends just a local feature film path (including a quoted path), tr
 ## Shared rules across PCs
 Before a new movie or shared rule edit, if this is the ravibadra9/Movie-Recap-Codex Git checkout on main and the tree is clean, run git pull --ff-only, then reread AGENTS.md and RECAP_RULES.md. If offline, report sync status and continue local work. Never overwrite local changes, reset, force push or silently merge conflicts.
 When the owner explicitly locks a new reusable workflow rule, update RECAP_RULES.md, check for conflicts, review the scoped diff, and commit and push just the intended rule changes to the existing public origin on main. Verify the remote commit and report any sync failure. Do not push media, credentials, project data, or unrelated edits. Never interpret a single movie adjustment as a global rule. No background file watcher.
+
+## Mandatory evidence checklist
+Read CHECKLIST.md before every recap. Use recap_kit/review_gate.py in the movie directory. Verify pre before editing, bind the exported MP4, verify post before the human-style AI review and verify final before delivery. Record observations only after doing the checks. No unsupported ticks. If the source or script changes, revisit affected pre checks. Any new export requires renewed post checks and complete AI playback. Never publish review evidence.
