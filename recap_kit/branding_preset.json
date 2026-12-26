@@ -1,6 +1,6 @@
 {
-  "channel_name": "CHANNEL NAME",
-  "handle": "@yourhandle",
+  "channel_name": "Romance Recap Room",
+  "handle": "",
   "colors": {
     "accent": "0xF5C518",
     "white": "0xFFFFFF",
@@ -34,10 +34,15 @@
     "zoom_max": 1.08,
     "duration_min": 2.2
   },
+  "production_intro": "branding/production.mp4",
   "watermark": {
+    "image": "branding/romance-recap-room.png",
+    "width": 238,
+    "right": 64,
+    "top": 18,
     "text": "{CHANNEL}",
     "size": 30,
-    "opacity": 0.45,
+    "opacity": 0.89,
     "x": "w-tw-48",
     "y": 40
   },

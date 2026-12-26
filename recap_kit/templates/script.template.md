@@ -7,13 +7,13 @@ Opening choice | <With highlight or Without highlight for this film. Delete plan
 NARRATION: <Lead with original English narration from the first shot. Connect a verified clue to its human stakes. Reward the viewer with an insight, then raise a precise unanswered question. Minimum 60 seconds. Map the answer to a later scene.>
 VISUAL: <Best spoiler-safe 2-3 seconds first. Match the clue, stakes and reaction. Cut before the outcome.>
 
-## With highlight only | CHANNEL INTRO
-NARRATION: <One brief English subscribe request.>
-VISUAL: <3-5 seconds of verified branding or an unbranded sting. Bridge into the story.>
+## Both modes | SHARED PRODUCTION INTRO
+NARRATION: <One brief English subscribe request with highlight. Otherwise leave the intro score alone.>
+VISUAL: <8s production.mp4 after the trailer or at zero. Blend the channel PNG in the upper right throughout.>
 
 ## Both modes | RECAP START | src a-b
 NARRATION: <Begin with the first concrete action. Establish chronology.>
-VISUAL: <Show the lead in action with the film title. Start here for Without highlight.>
+VISUAL: <Show the lead in action with the film title.>
 
 ## Scene 2 | <decision> | src a-b
 NARRATION: <Introduce the lead through a choice. Explain the reason, then the consequence. Show a grounded narrator opinion. Test a scene-specific roast against a sincere reading. Protect the reaction.>

@@ -21,3 +21,7 @@
 **/*credentials*
 
 !/recap_kit/YUNET-LICENSE.txt
+!/recap_kit/branding/
+/recap_kit/branding/*
+!/recap_kit/branding/production.mp4
+!/recap_kit/branding/romance-recap-room.png

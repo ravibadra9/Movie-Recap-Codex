@@ -61,6 +61,14 @@ def watermark_vf():
     if PLACEHOLDER:
         return 'null'
     w = P['watermark']
+    if w.get('image'):
+        path = os.path.join(KIT, w['image'])
+        if not os.path.isfile(path):
+            raise FileNotFoundError(path)
+        path = path.replace(chr(92), '/').replace(':', r'\:').replace("'", r"'\''")
+        return (f"null[main];movie=filename='{path}',scale={w['width']}:-2:flags=lanczos,"
+                f"format=rgba,lutrgb=r=min(255\\,val*1.35+58):g=min(255\\,val+39):b=min(255\\,val+36),colorchannelmixer=aa={w['opacity']}[mark];"
+                f"[main][mark]overlay=W-w-{w['right']}:{w['top']}:eof_action=repeat")
     return (f"drawtext=fontfile='{FONT}':textfile={_txt(fmt(w['text']))}:fontsize={w['size']}:"
             f"fontcolor=white@{w['opacity']}:x={w['x']}:y={w['y']}")
 
