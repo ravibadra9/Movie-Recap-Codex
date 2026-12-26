@@ -22,7 +22,7 @@ Read this BEFORE starting any new recap. Each rule exists because a real mistake
 13. Follow the opening choice in section V.
 14. Integrate the title over moving footage without interrupting narration.
 15. Plant 3-4 mid-video teasers ("remember the trumpet", "hold that thought") and PAY THEM OFF later.
-16. End with one comment-driving question.
+16. Follow section W for the discussion invitation and ending.
 
 ## D. Production
 17. Audition a genre-matched V4 English voice with natural American pronunciation. Choose by ear with the score playing. Avoid fixed speed or voice defaults.
@@ -152,3 +152,8 @@ Without highlight
 - Start directly with the lead in action and the first story problem. Integrate the film title over moving footage. Skip the separate teaser, channel intro and opening subscribe prompt. Maintain suspense through the actual sequence of events.
 
 Record the choice in the private plan. For the opening part and assembly verify the selected structure, exact opening shot duration, transitions, and the later payoff using P4, E5 and A4. In highlight mode measure the recap setup from the end of the intro. Keep the first minute of the trailer under its own progression review.
+
+## W. Narrator perspective, roasting and participation
+Use CREATOR_GUIDE.md in both modes. Give every recap a specific narrator opinion grounded in a visible choice and invite the audience to share their reading. Let viewers disagree. Place one natural discussion question where the evidence is clear. If the ending needs quiet, move the question earlier or prepare a private pinned-comment draft. Do not publish it automatically. A trailer hook or subscription request serves a separate purpose.
+
+Plan original situational humor and test roast alternatives before TTS. Tease denial and affection warmly in romance, use restrained relief around safe moments in horror, and leave room for visual gags in comedy. Follow the current scene in mixed genres. Protect vulnerable moments and real danger. No joke quota. Verify performance and audience perspective under P4, E3 and A4 with timecoded evidence. Measure actual audience response separately when data is available.
