@@ -1,6 +1,7 @@
 # <MOVIE> - English Recap
 Follow RECAP_RULES.md sections Q, V and W plus CREATOR_GUIDE.md. Replace all prompts before recording. Keep each narration block on one line.
 
+Channel | <Record the exact channel name. Overlay its logo throughout and show the 3x disclaimer on the first two seconds only in either mode.>
 Opening choice | <With highlight or Without highlight for this film. Delete planning notes before recording.>
 
 ## With highlight only | TRAILER | src t1, t2, t3

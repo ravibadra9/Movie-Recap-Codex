@@ -7,6 +7,12 @@ import json, os, subprocess, tempfile
 
 KIT = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(KIT, 'branding_preset.json'), encoding='utf-8'))
+channel = os.environ.get('RECAP_CHANNEL', P['channel_name']).strip()
+names = {name.casefold(): name for name in P['channels']}
+if channel.casefold() not in names:
+    raise ValueError('Unknown RECAP_CHANNEL. Choose from ' + ', '.join(P['channels']))
+P['channel_name'] = names[channel.casefold()]
+P['watermark']['image'] = P['channels'][P['channel_name']]
 W, H, FPS = P['canvas']['w'], P['canvas']['h'], P['canvas']['fps']
 FONT = P['fonts']['bold']
 ACC = P['colors']['accent']
@@ -55,6 +61,15 @@ def grade_vf():
     return (f"eq=contrast={g['contrast']}:saturation={g['saturation']}:gamma={g['gamma']},"
             f"colorbalance=rs={s[0]}:gs={s[1]}:bs={s[2]}:rh={h[0]}:gh={h[1]}:bh={h[2]},"
             f"unsharp=5:5:{g['sharpen']},noise=alls={g['grain']}:allf=t,vignette=angle={g['vignette']}")
+
+
+def disclaimer_vf():
+    """Apply once on the complete opening starting at frame zero."""
+    cfg = P['disclaimer']
+    frames = round(FPS * cfg['source_seconds'] / cfg['speed'])
+    return (f"drawtext=fontfile='{FONT}':textfile={_txt(cfg['text'])}:fontsize=38:"
+            f"fontcolor=white:box=1:boxcolor=black@0.78:boxborderw=14:"
+            f"x=(w-tw)/2:y=h-60-th/2:enable='lt(n,{frames})'")
 
 
 def watermark_vf():

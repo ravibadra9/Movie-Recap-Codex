@@ -1,5 +1,15 @@
 {
   "channel_name": "Romance Recap Room",
+  "channels": {
+    "Romance Recap Room": "branding/romance-recap-room.png",
+    "Horror Recap Room": "branding/horror-recap-room.png",
+    "Sci-Fi Recap Vault": "branding/sci-fi-recap-vault.png"
+  },
+  "disclaimer": {
+    "text": "SPOILERS AHEAD   /   Film recap and commentary",
+    "source_seconds": 6,
+    "speed": 3
+  },
   "handle": "",
   "colors": {
     "accent": "0xF5C518",
