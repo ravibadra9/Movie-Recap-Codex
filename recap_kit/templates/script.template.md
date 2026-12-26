@@ -4,7 +4,7 @@ Follow RECAP_RULES.md sections Q and V. Replace all prompts before recording. Ke
 Opening choice | <With highlight or Without highlight for this film. Delete planning notes before recording.>
 
 ## With highlight only | TRAILER | src t1, t2, t3
-NARRATION: <Build to a film-specific unanswered question over about a minute, minimum 60 seconds. Map the answer to a later scene.>
+NARRATION: <Lead with original English narration from the first shot. Connect a verified clue to its human stakes. Reward the viewer with an insight, then raise a precise unanswered question. Minimum 60 seconds. Map the answer to a later scene.>
 VISUAL: <Best spoiler-safe 2-3 seconds first. Match the clue, stakes and reaction. Cut before the outcome.>
 
 ## With highlight only | CHANNEL INTRO
