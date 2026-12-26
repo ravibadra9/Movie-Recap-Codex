@@ -19,7 +19,7 @@ Read this BEFORE starting any new recap. Each rule exists because a real mistake
 12. Say the role in the same line (job, relationship, why they matter).
 
 ## C. Hook and retention
-13. Open with a 25-35 second cinematic cold open. Establish a strange event or immediate danger in the first five seconds. Leave one concrete question unresolved and flow directly into the story.
+13. Follow the opening choice in section V.
 14. Integrate the title over moving footage without interrupting narration.
 15. Plant 3-4 mid-video teasers ("remember the trumpet", "hold that thought") and PAY THEM OFF later.
 16. End with one comment-driving question.
@@ -39,7 +39,7 @@ Read this BEFORE starting any new recap. Each rule exists because a real mistake
 26. Keep API keys out of files.
 
 ## F. Style / branding (see `recap_kit/branding_preset.json`)
-27. Every video gets: hook -> title card -> body with graded footage, channel watermark, character intro cards, annotations where a number/name/object matters, dip transitions between scenes, end card.
+27. Use section V for the opening, then the body with graded footage, channel watermark, character intro cards, annotations where a number/name/object matters, dip transitions between scenes, end card.
 28. Commentary and original script are what make the video yours. Grading and watermark are branding, nothing more.
 
 ## G. FINAL decisions (user-approved, do not re-ask)
@@ -86,14 +86,14 @@ Read this BEFORE starting any new recap. Each rule exists because a real mistake
 54. Cap each movie shot at 3.0 seconds including frame rounding. Select meaningful alternate images or original explanatory graphics for longer lines. Use motivated pan, zoom and scene-specific grading. Only mirror if text, geography and continuity are unaffected. These choices do not guarantee clearance.
 
 ## M. Latest revision (supersedes rule 53)
-55. Keep the edited hook and title. Use the original rule 29 yellow-name freeze frame for character introductions. Skip comic cutouts, explanatory panels, maps and repeated full-screen graphics. Let the footage carry the story. Keep the 3-second cap, pacing and motivated camera moves.
+55. Use the chosen opening in section V. Use the original rule 29 yellow-name freeze frame for character introductions. Skip comic cutouts, explanatory panels, maps and repeated full-screen graphics. Let the footage carry the story. Keep the 3-second cap, pacing and motivated camera moves.
 ## N. Opening performance
-56. Open with a 25-35 second cinematic cold open. Establish a strange event or immediate danger in the first five seconds. Leave one concrete question unresolved and flow directly into the story.
+56. Follow the opening choice in section V.
 57. Audition a genre-matched V4 English voice with natural American pronunciation. Choose by ear with the score playing. Avoid fixed speed or voice defaults.
 58. For V4 narration, vary the opening performance with the dramatic beats. Keep one consistent storyteller rhythm for the recap. Add personal observations, callbacks and occasional dry humor grounded in events. Avoid forced jokes during sensitive scenes. Trim long TTS gaps, avoid added silence and listen for repeated or invented words before export.
 
 ## O. Story clarity and pacing (supersedes fixed duration and speed defaults)
-59. Target 13 to 15 minutes total including the cold open by default. Choose the runtime after mapping chronology, motives, relationships, clues, reveals and consequences from the source. Tell the story in the clearest order for a first-time viewer. Add grounded opinions and occasional situational humor where appropriate.
+59. Target 13 to 15 minutes total including any selected trailer and intro by default. Choose the runtime after mapping chronology, motives, relationships, clues, reveals and consequences from the source. Tell the story in the clearest order for a first-time viewer. Add grounded opinions and occasional situational humor where appropriate.
 60. Audition a representative V4 passage at natural speed before full narration. Time the actual delivery. Allow brief breathing room for names, time jumps and explanations. Remove distracting gaps and repeated speech. Never accelerate the entire recap just to hit a duration. Trim repetition first.
 61. Maintain a two-pass review record for each project with pass, needs revision or unchecked, evidence and fixes. First pass before TTS: read the script without visuals. Check who, when, motive, cause, consequence, clue payoff and ending. Distinguish confirmed facts from interpretation and intentional ambiguity. Second pass after editing: review the rendered video from a first-time viewer perspective. Check that visuals identify the right people and actions, time changes are clear, dialogue is audible, speed allows comprehension, and humor serves the story. Log timecodes, fix and recheck weak sections. Report sample-only checks as partial. Do not claim independent audience testing.
 
@@ -103,7 +103,7 @@ Read this BEFORE starting any new recap. Each rule exists because a real mistake
 
 ## Q. English storytelling default for all future recaps
 64. This section supersedes older hook, title, language and voice instructions. Write original conversational American English. Sound like a witty friend who noticed details the viewer missed. Use contractions, specific verbs and varied sentence lengths.
-65. Use rule 13. Skip greetings, forced questions, subscribe prompts and plot repetition in the opening. Carry the music under the voice, ducking it for clarity. Keep brief natural breaths and remove dead air.
+65. Use section V. Avoid greetings, forced questions and repeated exposition. Reserve the subscribe request for the short channel intro after a selected trailer. Carry the music under the voice, ducking it for clarity. Keep brief natural breaths and remove dead air.
 66. Rough creative balance is 60% clear story, 20% suspense, 15% commentary and 5% accessible explanation. Adapt to genre. Every 20-40 seconds check for a meaningful discovery, choice or consequence. Avoid filler cliffhangers. Explain motivation before a confusing decision. Keep dry humor away from grief and serious reveals.
 67. Audition pacing in words per minute. Try 165-175 for the hook, 155-170 for story, 175-185 for action and 140-155 for mystery. Use these as listening guides only. Let a reveal breathe. Keep the same storyteller through the body. End with a payoff or observation grounded in the film.
 68. During both reviews in rule 61 check for flat delivery, repeated transitions, premature spoilers and shots that contradict the narration. Test whether a new viewer can explain what changed and why.
@@ -135,3 +135,18 @@ Before TTS and editing, review previous project findings locally and turn recurr
 Every 5-8 seconds ask what changes for a viewer. Look for a new action, detail, reaction, relationship or tension. This is a review interval, never a forced cut. Compare nonadjacent shots too. Different timestamps, crops, mirrored views or slight movement can still show the same information. Track source overlaps and repeated faces, backgrounds, framing and gestures across part boundaries. Retain a return when it pays off a clue or changes the meaning. Document sustained emotional or suspense beats. Keep the shot cap. When coverage runs thin, shorten the line or use a verified detail or reaction from the correct moment. Avoid unrelated inserts and early spoilers.
 
 Before release, check the joined opening muted and with audio. Identify the first concrete action and test setup against payoff in reverse. Resolve every flag with a timecoded rationale or fix. Enforce P5, E5 and A4 in each part and the assembly. Older logs require fresh evidence for these entries. No automatic editorial approvals.
+
+## V. Choose the opening for each film
+This section takes precedence over earlier opening, intro and first-minute timing defaults.
+For every new recap, ask once unless the creator already chose for this film. Offer exactly two options, "With highlight" (suspense trailer, short channel intro with a subscribe request, then recap) and "Without highlight" (straight into the story). Accept the choice with the path. While waiting, proceed with setup and source analysis. Wait for the choice before scripting the opening, recording or rendering. Never carry a previous film's choice forward. Follow RECAP_RULES.md section V.
+
+With highlight
+- Build a film-specific trailer of at least one minute, aiming near 60 seconds. Open immediately on the strongest spoiler-safe 2-3 seconds from the supplied feature. At 25 fps use 50-75 frames, never over 75 for any movie shot. No logo or greeting before the hook.
+- Make the edit reveal a detail. For example, follow a glance to a concealed object, cut on the movement, then let a verified reaction change the meaning. Use purposeful framing, original commentary, sound cues and a genre-matched original or licensed score under clear V4 narration. Check the speaker, context and intelligibility of any brief dialogue. No fabricated quotes, unrelated imagery, decorative clutter or promises about platform treatment.
+- Move from a striking moment to personal stakes, then a contradiction or escalating threat. End just before the consequence with a specific unresolved question or visual cliffhanger. For romance, focus on a choice that could cost the relationship. For horror, expose a broken rule or an impossible detail. For a hybrid, make the danger threaten the bond. Derive it from verified events. Do not expose the answer or invent a premise.
+- After the trailer, use a brief channel intro (target 3-5 seconds) with one natural English subscribe request. Use verified local branding. When unavailable, use a clean unbranded subscribe sting and never display placeholder names. Keep the audio transition smooth. Start the chronological recap immediately after this. Establish the time reset, integrate the film title over action and avoid repeating the teaser. Deliver the promised answer or explain the film's genuine ambiguity.
+
+Without highlight
+- Start directly with the lead in action and the first story problem. Integrate the film title over moving footage. Skip the separate teaser, channel intro and opening subscribe prompt. Maintain suspense through the actual sequence of events.
+
+Record the choice in the private plan. For the opening part and assembly verify the selected structure, exact opening shot duration, transitions, and the later payoff using P4, E5 and A4. In highlight mode measure the recap setup from the end of the intro. Keep the first minute of the trailer under its own progression review.

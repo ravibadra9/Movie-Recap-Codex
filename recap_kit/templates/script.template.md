@@ -1,9 +1,19 @@
 # <MOVIE> - English Recap
-Follow RECAP_RULES.md section Q. Replace all prompts before recording. Keep each narration block on one line.
+Follow RECAP_RULES.md sections Q and V. Replace all prompts before recording. Keep each narration block on one line.
 
-## Scene 1 | COLD OPEN | src t1, t2, t3
-NARRATION: <Lead with the strangest verified detail. Show the human stakes. Leave a mystery open and bridge into the story in 25-35 seconds.>
-VISUAL: <Match each line to its shot. Overlay title during the transition.>
+Opening choice | <With highlight or Without highlight for this film. Delete planning notes before recording.>
+
+## With highlight only | TRAILER | src t1, t2, t3
+NARRATION: <Build to a film-specific unanswered question over about a minute, minimum 60 seconds. Map the answer to a later scene.>
+VISUAL: <Best spoiler-safe 2-3 seconds first. Match the clue, stakes and reaction. Cut before the outcome.>
+
+## With highlight only | CHANNEL INTRO
+NARRATION: <One brief English subscribe request.>
+VISUAL: <3-5 seconds of verified branding or an unbranded sting. Bridge into the story.>
+
+## Both modes | RECAP START | src a-b
+NARRATION: <Begin with the first concrete action. Establish chronology.>
+VISUAL: <Show the lead in action with the film title. Start here for Without highlight.>
 
 ## Scene 2 | <decision> | src a-b
 NARRATION: <Introduce the lead through a choice. Explain the reason, then the consequence. Add a dry observation only if earned.>
