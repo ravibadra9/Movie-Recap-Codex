@@ -129,40 +129,56 @@ def _still(src, t, png, vf_extra=""):
 
 
 def freeze_card(src, t, d, name, role, out, highlight=None, grade=True):
-    """Movie-style character introduction: freeze frame, slow zoom, border, name + role lower-third.
-    highlight=(x,y,w,h) in 1920x1080 draws an accent outline around the character (for group shots)."""
-    ic = P['intro_card']; png = out + '.png'
-    _still(src, t, png)
-    nlen, rlen = len(name), len(role)
-    boxw = int(min(1780, max(nlen * 46, rlen * 22) + 170))
-    vf = (f"zoompan=z='min(1.0+{ic['zoom_per_frame']}*on,{ic['zoom_max']})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
-          + (grade_vf() + "," if grade else "")
-          + f"vignette=angle=PI/4,drawbox=x=34:y=34:w=iw-68:h=ih-68:color=white@0.85:t={ic['border']},")
-    if highlight:
-        x, y, w, h = highlight
-        vf += f"drawbox=x={x}:y={y}:w={w}:h={h}:color={ACC}:t=6,"
-    vf += (f"drawbox=x=70:y=ih-270:w={boxw}:h=170:color=black@0.62:t=fill,drawbox=x=70:y=ih-270:w=10:h=170:color={ACC}:t=fill,"
-           f"drawtext=fontfile='{FONT}':textfile={_txt(name)}:fontsize={ic['name_size']}:fontcolor=white:x=104:y=h-262,"
-           f"drawtext=fontfile='{FONT}':textfile={_txt(role)}:fontsize={ic['role_size']}:fontcolor={ACC}:x=106:y=h-168")
-    _run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(FPS), '-t', f'{d:.3f}', '-i', png, '-vf', vf,
-          *ENC, '-pix_fmt', 'yuv420p', out])
-    os.remove(png)
+    return intro_card(src, t, d, name, role, out, grade=grade, face=highlight)
 
 
-def intro_card(src, t, d, name, role, out, side='left', grade=True):
-    """FINAL character intro style (user-approved): freeze frame, slow zoom, Rockwell Extra Bold yellow name, small white role.
-    No boxes, borders or annotations. side='left' puts text bottom-left, 'right' bottom-right (use when the face is on the left)."""
-    ic = P['intro_card']; png = out + '.png'
-    _still(src, t, png)
-    nx = 90 if side == 'left' else 'w-tw-90'
-    vf = (f"zoompan=z='min(1.0+{ic['zoom_per_frame']}*on,{ic['zoom_max']})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
-          + (grade_vf() + "," if grade else "") + "vignette=angle=PI/4,"
-          f"drawtext=fontfile='{ic['name_font']}':textfile={_txt(name.upper())}:fontsize={ic['name_size']}:fontcolor={ic['name_color']}:x={nx}:y=h-325:shadowcolor=black@0.8:shadowx=6:shadowy=6:alpha='min(1,t/0.45)',"
-          f"drawtext=fontfile='{ic['role_font']}':textfile={_txt(role)}:fontsize={ic['role_size']}:fontcolor=white@0.92:x={nx}:y=h-150:shadowcolor=black@0.8:shadowx=3:shadowy=3:alpha='min(1,max(0,t-0.3)/0.45)',"
-          f"fade=t=in:st=0:d=0.25,fade=t=out:st={d-0.3}:d=0.3")
-    _run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(FPS), '-t', f'{d:.3f}', '-i', png, '-vf', vf,
-          *ENC, '-pix_fmt', 'yuv420p', out])
-    os.remove(png)
+def intro_card(src, t, d, name, role, out, side=None, grade=True, face=None):
+    """Hold the full spoken introduction. face is x, y, width, height on the output canvas."""
+    import math
+    import cv2
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFont
+
+    if d <= 0 or d > 3:
+        raise ValueError("Time a concise introduction within three seconds before rendering")
+    with tempfile.TemporaryDirectory() as td:
+        png = os.path.join(td, 'intro.png')
+        _still(src, t, png, ',' + grade_vf() if grade else '')
+        im = Image.open(png).convert('RGB')
+        if face is None:
+            detector = cv2.FaceDetectorYN.create(os.path.join(KIT, 'yunet.onnx'), '', (W, H), .7)
+            faces = detector.detect(cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR))[1]
+            if faces is None or len(faces) != 1:
+                raise ValueError("Supply the verified speaker face rectangle for this shot")
+            face = faces[0][:4]
+        x,y,w,h = map(int, face)
+        if min(x,y) < 0 or min(w,h) <= 0 or x+w > W or y+h > H:
+            raise ValueError("Face outside canvas")
+        left = side == 'left' if side else x > W-x-w
+        edge = x-15 if left else x+w+15
+        room = (edge if left else W-edge)-195
+        draw = ImageDraw.Draw(im)
+        def fit(key, text, size):
+            for pt in range(size,31,-2):
+                font = ImageFont.truetype(P['intro_card'][key].replace(chr(92),''),pt)
+                if draw.textlength(text,font=font) < room:
+                    return font
+            raise ValueError("Shorten the role or select a frame with more negative space")
+        title = fit('name_font',name.upper(),78)
+        subtitle = fit('role_font',role,44)
+        anchor = 'rm' if left else 'lm'
+        step = -1 if left else 1
+        cy = min(H-280,max(265,y+h//2))
+        tx = edge+step*112
+        points = [(edge,y+h//2),(edge+step*43,cy),(tx-step*15,cy)]
+        for color,width in [('black',9),('#ffce47',4)]:
+            draw.line(points,fill=color,width=width)
+        draw.ellipse((edge-7,y+h//2-7,edge+7,y+h//2+7),fill='#ffce47',outline='black')
+        for text,font,dy,color in [(name.upper(),title,-42,'#ffce47'),(role,subtitle,36,'white')]:
+            draw.text((tx,cy+dy),text,font=font,anchor=anchor,fill=color,stroke_width=3,stroke_fill='black')
+        im.save(png)
+        _run(['ffmpeg','-v','error','-y','-loop','1','-framerate',str(FPS),'-i',png,
+              '-frames:v',str(math.ceil(d*FPS)),*ENC,'-pix_fmt','yuv420p',out])
 
 
 def title_card(src, t, movie, year, out, d=None, subtitle=None):

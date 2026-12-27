@@ -43,7 +43,7 @@ Read this BEFORE starting any new recap. Each rule exists because a real mistake
 28. Commentary and original script are what make the video yours. Grading and watermark are branding, nothing more.
 
 ## G. FINAL decisions (user-approved, do not re-ask)
-29. **Character intro style = `recap_tools.intro_card()`**: freeze frame, slow zoom, name in **Rockwell Extra Bold, yellow**, role in small white Segoe UI Bold, bottom-left (use side='right' if the face is on the left). **No boxes, borders, HUD, panels or annotations.**
+29. For new recaps, freeze a clear shot of each main character for the complete spoken introduction. Place the name and short role beside the correct face with a fine leader line. Verify the face manually in group shots. Resume motion after the line. Keep the introduction within three seconds by shortening the script before recording. Place recap labels and figures inside the active picture in open space near the subject, clear of faces, clues, subtitles and black bars. Keep the opening disclaimer and channel branding separate.
 30. **Only-where-needed rule:** add an overlay (annotation, stat, label, arrow) ONLY where it adds information the viewer needs (a number, an object, a name). Default is no overlay. No decorative elements.
 31. Never print the placeholder channel name ("CHANNEL NAME") on a video. Watermark, title-card channel line and end-card channel line stay off until a real name is set in `branding_preset.json`.
 32. Other intro styles/fonts in `intro_presets.py` and `font_variants.py` were rejected; keep them only as archive.

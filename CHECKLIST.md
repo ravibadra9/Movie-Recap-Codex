@@ -11,7 +11,7 @@ Use this checklist separately inside each private part directory and inside asse
 
 ## After editing
 - [ ] E1 Probe the rendered part or joined review MP4. Decode through the end, verify A/V duration, shot lengths, black frames, unexpected freezes, repeated frames and dropped frames.
-- [ ] E2 Inspect cut starts, middles, ends and internal cuts. Check the first three minutes closely for stray frames, credits, wrong characters, text and flashbacks. Check action timing against spoken words.
+- [ ] E2 Check that introductions freeze through the last spoken word, each leader targets the right face, and all recap text sits inside the picture. Inspect cut starts, middles, ends and internal cuts. Check the first three minutes closely for stray frames, credits, wrong characters, text and flashbacks. Check action timing against spoken words.
 - [ ] E3 Compare the exported narration to the script, separately from the source fact check. Check joins, voice changes, pauses, clipping, music levels and speaker identity. Check comic delivery against the reaction, dialogue, score and next plot cue.
 - [ ] E4 Record issues, fixes and retests with timestamps. Verify script and timing files against this exact export. Recheck the ending and every changed boundary.
 - [ ] E5 Inspect source overlaps and visually similar shots across the entire timeline, including joins. Record time ranges and editorial decisions. Check the opening muted for visible progression. For highlights, log timecodes for the opening voice, added insight and closing hook. Check dialogue and score clarity against narration. Verify the chosen mode, first shot length and trailer-to-intro-to-story timing when applicable.
