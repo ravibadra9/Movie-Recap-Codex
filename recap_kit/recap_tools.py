@@ -24,23 +24,45 @@ else:
     P['channel_name'] = names[channel.casefold()]
     P['watermark']['image'] = P['channels'][P['channel_name']]
 W, H, FPS = P['canvas']['w'], P['canvas']['h'], P['canvas']['fps']
+if os.name != 'nt':
+    fonts = '/usr/share/fonts/truetype/dejavu/'
+    P['fonts']['bold'] = fonts + 'DejaVuSans-Bold.ttf'
+    P['intro_card']['name_font'] = fonts + 'DejaVuSerif-Bold.ttf'
+    P['intro_card']['role_font'] = P['fonts']['bold']
+    for font in (P['fonts']['bold'], P['intro_card']['name_font']):
+        if not os.path.isfile(font):
+            raise FileNotFoundError('Install fonts-dejavu-core for ' + font)
 FONT = P['fonts']['bold']
 ACC = P['colors']['accent']
-_tmp = tempfile.mkdtemp(prefix='recap_')
+_scratch = tempfile.TemporaryDirectory(prefix='recap_')
+_tmp = _scratch.name
+LOW_RAM = os.getenv('RECAP_LOW_RAM', '0' if os.name == 'nt' else '1') == '1'
 
 
 def _encoder():
     """NVIDIA NVENC if it works on this PC, else CPU libx264."""
     nv = ['-c:v', 'h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '21', '-b:v', '0']
-    ok = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=s=640x360:d=0.2', *nv, '-f', 'null', '-'],
-                        capture_output=True).returncode == 0
-    return nv if ok else ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20']
+    cpu = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20']
+    if LOW_RAM:
+        cpu += ['-threads:v', '2', '-x264-params', 'rc-lookahead=8']
+    mode = os.getenv('RECAP_ENCODER', 'auto').lower()
+    if mode not in ('cpu', 'auto', 'nvenc'):
+        raise ValueError('RECAP_ENCODER must be auto, cpu or nvenc')
+    for enc in ([nv, cpu] if mode == 'auto' else [cpu if mode == 'cpu' else nv]):
+        test = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i',
+                               'color=s=1920x1080:r=25:d=0.12', *enc,
+                               '-pix_fmt', 'yuv420p', '-f', 'null', '-'], capture_output=True)
+        if not test.returncode:
+            return enc
+    raise RuntimeError('No working encoder for ' + mode + ': ' + test.stderr.decode(errors='replace')[-500:])
 
 
 ENC = _encoder()
 
 
 def _run(cmd):
+    if LOW_RAM and cmd[0] == 'ffmpeg':
+        cmd = ['ffmpeg', '-filter_threads', '1', '-filter_complex_threads', '1', '-threads', '2', *cmd[1:]]
     r = subprocess.run(cmd, stderr=subprocess.PIPE, stdout=subprocess.DEVNULL)
     if r.returncode:
         raise RuntimeError(r.stderr.decode('utf-8', 'ignore')[-2500:])

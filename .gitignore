@@ -5,6 +5,13 @@
 !/README.md
 !/Setup.cmd
 !/setup.py
+!/setup.sh
+!/.gitattributes
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/linux.yml
 !/check.py
 !/requirements.txt
 !/recap_kit/

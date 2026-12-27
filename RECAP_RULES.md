@@ -30,7 +30,7 @@ Read this BEFORE starting any new recap. Each rule exists because a real mistake
 19. ElevenChime `script-writer` does NOT rewrite (it just echoes the prompt). Write the script myself. `audio-to-text` and `yt-extract` are free. The YouTube downloader is blocked by a security check, so the user downloads the video.
 20. Source transcript may not line up with the video if it came from another upload; always verify one or two events by direct seek first.
 21. Hindi/ASR transcripts garble names; fix names from the film (not by guess) and list the fixes.
-22. Fonts: `C:/Windows/Fonts/arialbd.ttf`. In ffmpeg `drawtext` use `h`/`w` (not `ih`/`iw`) and `textfile=` for text with apostrophes.
+22. Use recap_tools.FONT for FFmpeg and the resolved intro fonts for Pillow. Windows default: `C:/Windows/Fonts/arialbd.ttf`. In ffmpeg `drawtext` use `h`/`w` (not `ih`/`iw`) and `textfile=` for text with apostrophes.
 
 ## E. Communication with the user
 23. Reply short, in Hinglish. No lectures, no repeated warnings. State plainly what is done and what is NOT verified.
@@ -79,7 +79,7 @@ Read this BEFORE starting any new recap. Each rule exists because a real mistake
 49. Night footage: `recap_tools.cut` auto-brightens clips with low luma.
 50. While a long job runs, post a short progress % and time estimate about every minute.
 51. Rule 46 did not prevent a claim: movie5 (all clips under 5 s) got a Warner Bros. visual Content ID claim. Never present short clips or visual effects as claim protection.
-52. Encoder: `recap_tools.ENC` uses NVIDIA NVENC (GTX 1660 SUPER) with CPU fallback.
+52. Use recap_tools.ENC for the tested encoder on each host, NVENC when available and libx264 otherwise.
 
 ## L. Current editing decisions (override older conflicting presets)
 53. Read the script first. Choose the character intro design automatically to fit genre, tone and character. Use a clean isolated cutout from a verified, well-lit frame, story-specific illustrated background, expressive readable name and concise accurate role. For comic action use halftone panels, ink outlines and bold comic type. Adapt palette and motifs for other genres. Keep faces clear, verify spelling, avoid spoilers, sync with the spoken introduction and inspect the rendered frame. Do not require preset selection for each project.
@@ -172,3 +172,7 @@ Plan original situational humor and test roast alternatives before TTS. Tease de
 2. Show the creator all four or five unenhanced previews together with stable numbers and source timestamps. Save the original frames and their mapping privately. Ask which one to lock. This happens after intake. Continue independent recap work while waiting.
 3. Wait for an explicit choice for this film and this set. Never infer approval from silence, a recommendation or an earlier project. If the choice is ambiguous, clarify before enhancement. If the creator rejects the set, offer a fresh shortlist.
 4. Use the locked source frame as the image reference for ChatGPT image enhancement. Enhance only that selection. Preserve identity, expressions and the actual event. Improve framing, light, contrast and clarity without inventing a scene. Check the result against the selected original and at phone size before delivering the 16:9 thumbnail privately. Keep frames, approvals and thumbnails out of Git. No automatic publication.
+
+## Y. Linux and 8 GB cloud computers
+Use bash setup.sh and the local .venv/bin/python on Linux. Check the actual workspace, CPU quota, memory limit, disk and encoder before a full film. Run the offline benchmark on a new host. Keep raw footage and secrets private. A Windows path cannot be read from a separate VM.
+Use RECAP_LOW_RAM=1 on small hosts. Process one part at a time, stream frames, and close transcription models before starting FFmpeg. Use CPU int8 transcription if CUDA is unavailable. Avoid loading the entire film or running a second render. Use the same settings for all parts. After interruption check the saved plan, inputs and review hashes before reusing a completed part. Rebuild incomplete or changed parts. Do not mark an editorial check passed based on a benchmark or decode alone. All checks in T and the thumbnail selection in X still apply.

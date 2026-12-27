@@ -1,6 +1,7 @@
 """Rule 8 audit: one frame per clip from final.mp4 -> contact sheets (5x4) + list.txt in <project>/aud.
 python audit_frames.py <project_dir> <scene_count>"""
 import sys, os, json, subprocess, glob
+from recap_tools import FONT, LOW_RAM
 from concurrent.futures import ThreadPoolExecutor
 proj, n = sys.argv[1], int(sys.argv[2]); os.chdir(proj)
 def dur(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
@@ -19,8 +20,8 @@ os.makedirs('aud', exist_ok=True)
 for f in glob.glob('aud/*'): os.remove(f)
 def fr(j):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{items[j][0]:.2f}', '-i', 'final.mp4', '-frames:v', '1', '-vf',
-                    f"scale=384:216,drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='{j+1}':x=5:y=5:fontsize=24:fontcolor=yellow:box=1:boxcolor=black@0.7", f'aud/f{j:03d}.jpg'], stderr=subprocess.DEVNULL)
-with ThreadPoolExecutor(4) as ex: list(ex.map(fr, range(len(items))))
+                    f"scale=384:216,drawtext=fontfile='{FONT}':text='{j+1}':x=5:y=5:fontsize=24:fontcolor=yellow:box=1:boxcolor=black@0.7", f'aud/f{j:03d}.jpg'], check=True)
+with ThreadPoolExecutor(1 if LOW_RAM else 4) as ex: list(ex.map(fr, range(len(items))))
 fs = sorted(glob.glob('aud/f*.jpg'))
 for s in range(0, len(fs), 20):
     g = fs[s:s + 20]

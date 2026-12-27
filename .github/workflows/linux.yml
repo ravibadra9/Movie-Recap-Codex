@@ -1,0 +1,24 @@
+name: Linux CPU render
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['setup.sh', 'setup.py', 'requirements.txt', 'check.py', 'recap_kit/**', '.github/workflows/linux.yml']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      RECAP_ENCODER: cpu
+      RECAP_LOW_RAM: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: bash setup.sh
+      - run: .venv/bin/python recap_kit/benchmark.py

@@ -8,8 +8,12 @@ for mod in ['cv2','numpy','scipy','PIL','faster_whisper','soundfile']:
 print('ELEVENCHIME_API_KEY', 'present' if os.getenv('ELEVENCHIME_API_KEY') else 'missing')
 for cmd in ['ffmpeg','ffprobe']:
  if not shutil.which(cmd):sys.exit('Missing '+cmd)
-test=run(['ffmpeg','-v','error','-f','lavfi','-i','color=s=640x360','-frames:v','2','-c:v','h264_nvenc','-f','null','-'])
-print('Encoder', 'NVENC tested' if test.returncode==0 else 'use CPU fallback')
+from recap_kit import recap_tools as rt
+print('Encoder tested', rt.ENC[1], 'Low RAM', rt.LOW_RAM)
+print('Free workspace GiB', round(shutil.disk_usage(Path(__file__).parent).free / 2**30, 1))
+rt._run(['ffmpeg','-v','error','-f','lavfi','-i','color=s=1920x1080:d=0.12',
+         '-vf',rt.watermark_vf()+','+rt.disclaimer_vf(),'-frames:v','2','-f','null','-'])
+print('Branding and drawtext OK')
 if len(sys.argv)>1:
  f=Path(sys.argv[1]).resolve(strict=True)
  result=run(['ffprobe','-v','error','-show_entries','stream=codec_type,codec_name,width,height:format=duration','-of','json',str(f)])
