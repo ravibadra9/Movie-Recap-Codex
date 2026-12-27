@@ -30,3 +30,8 @@ Run the checker with pre before editing. After each internal render run bind fol
 3. In assembly run init and verify whole-story pre checks with pre. From the job directory run python path/to/recap_kit/parts.py assemble. This verifies all part records and builds assembly/review.mp4 by copying video and encoding continuous AAC once.
 4. In assembly run bind review.mp4, inspect the joined result, run post review.mp4 and perform the full consecutive AI review. Include at least five seconds on both sides of each join where available. Record every seam and verify the ending. Run final review.mp4. On failure archive superseded internal files, correct affected parts, repeat their panels and rebuild the assembly. Repeat joined checks in full. No automatic passes.
 5. Only now run python path/to/recap_kit/parts.py finish from the job directory. It checks part and assembly approvals and creates final.mp4 by stream copy. Require successful packet and timing comparison and decode before delivery. Archive failed outputs privately. Never overwrite existing files. Changes to content or encoding require a new review.
+
+## Thumbnail review (once per film, section X)
+- [ ] Show four or five distinct, numbered, unenhanced full-movie frames with source timestamps.
+- [ ] Record the creator's explicit selection privately before sending only that frame to ChatGPT for enhancement.
+- [ ] Compare the enhanced thumbnail with the selected source for accuracy. Check 16:9 framing and mobile readability before private delivery.

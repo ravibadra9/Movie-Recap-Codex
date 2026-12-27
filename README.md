@@ -7,3 +7,6 @@ GitHub write access is only required for publishing rule updates. Install Git an
 A Git clone can pull rule updates. A downloaded ZIP is a snapshot. Before running a film, Codex checks for updates in a clean clone. Explicitly locked shared rules are published through scoped commits during a Codex session.
 
 The included YuNet face detector is distributed under the MIT license. See [YuNet license](recap_kit/YUNET-LICENSE.txt).
+
+## Thumbnail selection
+For every movie, Codex shows four or five numbered original frames with timestamps. Pick one. Only that frame goes to ChatGPT for enhancement. The previews and finished thumbnail stay out of this public repository.
