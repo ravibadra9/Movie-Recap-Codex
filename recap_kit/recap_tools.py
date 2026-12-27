@@ -9,10 +9,20 @@ KIT = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(KIT, 'branding_preset.json'), encoding='utf-8'))
 channel = os.environ.get('RECAP_CHANNEL', P['channel_name']).strip()
 names = {name.casefold(): name for name in P['channels']}
-if channel.casefold() not in names:
-    raise ValueError('Unknown RECAP_CHANNEL. Choose from ' + ', '.join(P['channels']))
-P['channel_name'] = names[channel.casefold()]
-P['watermark']['image'] = P['channels'][P['channel_name']]
+custom = channel.casefold() not in names
+if custom:
+    from PIL import Image
+    logo = os.environ.get('RECAP_LOGO', '').strip()
+    if channel.upper() in ('', 'CHANNEL NAME', 'CUSTOM') or not os.path.isabs(logo):
+        raise ValueError('Supply the exact custom channel name and absolute RECAP_LOGO PNG path')
+    with Image.open(logo, formats=['PNG']) as im:
+        if not im.convert('RGBA').getchannel('A').getbbox():
+            raise ValueError('Channel logo is fully transparent')
+    P['channel_name'] = channel
+    P['watermark']['image'] = logo
+else:
+    P['channel_name'] = names[channel.casefold()]
+    P['watermark']['image'] = P['channels'][P['channel_name']]
 W, H, FPS = P['canvas']['w'], P['canvas']['h'], P['canvas']['fps']
 FONT = P['fonts']['bold']
 ACC = P['colors']['accent']
@@ -81,11 +91,29 @@ def watermark_vf():
         if not os.path.isfile(path):
             raise FileNotFoundError(path)
         path = path.replace(chr(92), '/').replace(':', r'\:').replace("'", r"'\''")
+        if custom:
+            return (f"null[main];movie=filename='{path}',scale={w['width']}:84:"
+                    f"force_original_aspect_ratio=decrease:flags=lanczos,format=rgba,"
+                    f"colorchannelmixer=aa={w['opacity']}[mark];"
+                    f"[main][mark]overlay=W-w-{w['right']}:{w['top']}:eof_action=repeat")
         return (f"null[main];movie=filename='{path}',scale={w['width']}:-2:flags=lanczos,"
                 f"format=rgba,lutrgb=r=min(255\\,val*1.35+58):g=min(255\\,val+39):b=min(255\\,val+36),colorchannelmixer=aa={w['opacity']}[mark];"
                 f"[main][mark]overlay=W-w-{w['right']}:{w['top']}:eof_action=repeat")
     return (f"drawtext=fontfile='{FONT}':textfile={_txt(fmt(w['text']))}:fontsize={w['size']}:"
             f"fontcolor=white@{w['opacity']}:x={w['x']}:y={w['y']}")
+
+
+def subscribe_vf(start, duration=2.5, *, right=False):
+    """Silent in-picture CTA for a reviewed clear beat, using part-local seconds."""
+    import math
+    if not math.isfinite(start) or start < 0 or not 2 <= duration <= 3:
+        raise ValueError('Use a nonnegative start and a 2-3 second Subscribe cue')
+    label = _txt(P['channel_name'] + '    |    SUBSCRIBE')
+    x = 'w-tw-96' if right else '96'
+    fade = f"clip(min((t-{start})/0.18,({start+duration}-t)/0.18),0,1)"
+    return (f"drawtext=fontfile='{FONT}':textfile={label}:expansion=none:fontsize=34:"
+            f"fontcolor=0xFFF4DF:box=1:boxcolor=0x160F15@0.86:boxborderw=16:"
+            f"x={x}:y=h*0.72:alpha='{fade}':enable='between(t,{start},{start+duration})'")
 
 
 def base_vf(crop=True):
