@@ -2,7 +2,7 @@ import sys, json, time
 from faster_whisper import WhisperModel
 src, out = sys.argv[1], sys.argv[2]
 def run(dev, ct):
-    m = WhisperModel("medium.en", device=dev, compute_type=ct, local_files_only=True)
+    m = WhisperModel("medium.en", device=dev, compute_type=ct)
     segs, info = m.transcribe(src, vad_filter=True, beam_size=2, condition_on_previous_text=False)
     rows, t0, last = [], time.time(), 0
     for s in segs:
