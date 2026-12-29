@@ -176,3 +176,38 @@ Plan original situational humor and test roast alternatives before TTS. Tease de
 ## Y. Linux and 8 GB cloud computers
 Use bash setup.sh and the local .venv/bin/python on Linux. Check the actual workspace, CPU quota, memory limit, disk and encoder before a full film. Run the offline benchmark on a new host. Keep raw footage and secrets private. A Windows path cannot be read from a separate VM.
 Use RECAP_LOW_RAM=1 on small hosts. Process one part at a time, stream frames, and close transcription models before starting FFmpeg. Use CPU int8 transcription if CUDA is unavailable. Avoid loading the entire film or running a second render. Use the same settings for all parts. After interruption check the saved plan, inputs and review hashes before reusing a completed part. Rebuild incomplete or changed parts. Do not mark an editorial check passed based on a benchmark or decode alone. All checks in T and the thumbnail selection in X still apply.
+
+## Z. Vanthorn locked format (creator approved 2026-12-30; overrides every conflicting rule above)
+
+### Z1. Start without extra explanation
+When the creator sends a film path, start. Defaults unless the creator says otherwise: with highlight, runtime Auto (about 13-15 minutes), channel by the film's main genre (romance: Romance Recap Room, horror: Horror Recap Room, sci-fi: Sci-Fi Recap Vault; ask only if none of the three fits). State the defaults in the first short reply. A trailer file is optional. Thumbnail selection (section X) still needs the creator's pick. Voice comes from ELEVENCHIME_API_KEY and ELEVENCHIME_VOICE_ID; ask only if one is missing.
+
+### Z2. Brand
+Production house: Vanthorn Pictures. Channels and logos: `recap_kit/branding/`. Intro: the approved 8 s `recap_kit/branding/production.mp4`, used unchanged.
+
+### Z3. Exact running order
+1. Black disclaimer screen (heading "Disclaimer"), the text read at 3x speed and lighting up as it is read. This replaces the burned-in disclaimer_vf overlay.
+2. Highlight. It starts with a real film scene with its own sound, never with narration. Romance: an intimate, non-explicit moment (up to a kiss). Other genres: the strongest spoiler-safe moment. Two or three short cuts at a time, each at most 3 s; never one long clip.
+3. During the first about 7 s the picture sits in a window while the channel menu slides in from the left and the ticket bar from the bottom; then the picture expands.
+4. Narration highlights, then film cuts again, alternating, building suspense.
+5. "Spoilers ahead. Let's begin." card.
+6. Vanthorn intro, with one short spoken subscribe line while the intro sound is ducked.
+7. Film title over moving footage, then the recap.
+8. End screen with one question for the viewer.
+Fade through black between highlight, card, intro, title and recap; fade the music out before the intro and back in slowly after it.
+
+### Z4. Picture
+1920x1080, 25 fps. Every film picture is 1920x804 with equal 138 px black bars above and below, in the highlight and in the recap. Never mix full-screen and letterboxed film shots. Lower thirds stay inside the picture. Each film shot is at most 3 s. Remove source watermarks.
+
+### Z5. Sound
+Genre-matched original or licensed background music from the first second, ducked under narration and film dialogue. Film cuts in the highlight keep their own audio. Natural V4 narration in English.
+
+### Z6. On screen
+Character intro: held frame for the whole spoken line (sentence under 3 s, "Meet ..." or "This is ..."), name and role beside the correct face with a fine leader line, checked by eye. Chapter cards at real turning points. The menu and story panels return only once or twice mid-video. Two silent Subscribe prompts. Design per genre from `recap_kit/vanthorn/design/`.
+
+### Z7. Removed by the creator
+No score meters, love meters, A/B guess or poll screens, mid-video questions, word-by-word captions, stamps or other decoration.
+
+### Z8. Honesty
+Short cuts, commentary, music or design never guarantee fair use or avoid copyright claims. Say so once when relevant and do not promise it. Sections R, S and T still apply before calling a video final; if a full audiovisual review cannot be done, say so plainly and call the file a review copy.
+

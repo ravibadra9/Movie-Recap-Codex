@@ -1,0 +1,89 @@
+@import "fonts.css";
+*{box-sizing:border-box}html,body{margin:0;color:white;background:#090a0b;font-family:Outfit,sans-serif}
+.frame{width:1600px;height:900px;overflow:hidden;isolation:isolate;position:relative;flex:none;font-weight:500;background:var(--ink);color:#fffaf2;--kind:var(--display),serif}
+.film,.wash,.texture,.hush,.grain,.motif,.fade{position:absolute;inset:0;pointer-events:none;}
+.film{background-size:auto 301%;background-repeat:no-repeat}
+.wash{background:linear-gradient(90deg,#06080bc7,transparent 68%),linear-gradient(0deg,#0007,transparent 23%)}
+.id{position:absolute;top:52px;left:78px;filter:drop-shadow(0px 2px 7px #0004)}
+.chlogo{width:219px;display:block;filter:brightness(0) invert(1);opacity:.94}
+.seal,.brand{display:flex;align-items:center}
+.seal{gap:15px;color:#fffaf6}.seal strong{font:800 23px/1.05 Outfit;letter-spacing:2.6px}.seal strong span{display:block;font:500 14px/1.4 Outfit;letter-spacing:8px}.seal svg{width:56px}
+.grain{opacity:.14;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='174' height='174'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+.feature{position:absolute;left:89px;top:52%;transform:translateY(-44%);width:max-content}
+.headline{font:500 151px/.94 var(--kind);letter-spacing:-.04em;position:relative;margin:36px 0 46px}
+.headline span,.headline em,.headline i{display:block;font-style:normal}
+.headline em{color:var(--prime)}
+.tag,.lower,.kicker,.pre,.eyebrow{font:600 20px/1.3 Outfit;text-transform:uppercase;letter-spacing:.24em;color:var(--accent);display:flex;align-items:center;gap:20px}
+.lower{letter-spacing:.22em;color:#fff;font-size:19px;gap:22px}
+.lower b{background:var(--accent);height:6px;width:6px;transform:rotate(45deg)}
+.tag:before{content:"";width:62px;height:2px;background:currentColor}
+.g0 .wash{background:linear-gradient(90deg,#38091fb8,transparent 68%),linear-gradient(0deg,#22081585,transparent 46%)}
+.g0 .feature{left:106px;top:55%}
+.g0 .headline{font-size:173px;line-height:.96;margin:35px 0 76px;letter-spacing:-.07em}
+.g0 .headline em{font:400 220px/.71 Italianno;letter-spacing:-3px;transform:rotate(-6deg) translateX(23px);color:#ffd7ca}
+.g0 .headline svg{position:absolute;bottom:-70px;left:50px;width:500px;color:var(--prime)}
+.g0 .tag:after{content:"";height:2px;background:currentColor;width:62px}
+.g1 .feature{left:100px;top:51%}
+.g1 .wash{background:linear-gradient(90deg,#020102dc,transparent 55%),linear-gradient(0deg,#13010477,transparent 30%)}
+.g1 .tag,.g1 .lower,.g1 .kicker,.g1 .eyebrow{font-family:'IBM Plex Mono'}
+.g1 .tag:before{border-radius:50%;width:14px;height:14px;background:#fc2019;box-shadow:0 0 21px #f00}
+.g1 .headline{line-height:1;font-size:139px;letter-spacing:.018em;filter:url(#rough);color:#e6ddd2;margin-bottom:36px}
+.g1 .headline em{font-size:210px;letter-spacing:.03em;color:#e62925}
+.g1 .lower{font-size:17px;letter-spacing:.18em}
+.g2 .wash{background:linear-gradient(90deg,#041524cc,#04152488 34%,transparent 66%),linear-gradient(0deg,#021021aa,transparent 30%)}
+.motif{color:var(--accent);opacity:.45;overflow:hidden;width:880px;mask-image:linear-gradient(to right,black,transparent)}
+.g2 .feature{top:50%}.g2 .headline{font:500 151px/1.05 Unbounded;letter-spacing:-.045em}
+.g2 .headline em{font-size:136px}.g2 .tag,.g2 .lower,.g2 .kicker,.g2 .eyebrow,.g2 .pre{font:700 22px/1.1 'Chakra Petch';letter-spacing:.22em}
+.g2 .tag:before{background:repeating-linear-gradient(90deg,currentColor 0 7px,transparent 7px 13px);height:19px;width:59px;transform:skewX(-17deg)}
+.g3 .headline{font-size:190px;font-weight:800;letter-spacing:-7px;line-height:.88}
+.g3 .headline em{color:#ffe384;position:relative}
+.g3 .tag,.g3 .lower,.g3 .kicker{font-family:'IBM Plex Mono';letter-spacing:.11em}
+.g3 .tag{background:#ffcb43;color:#171b18;padding:9px 18px;width:max-content;transform:rotate(-2deg)}
+.g3 .tag:before{display:none}.g3 .wash{background:linear-gradient(90deg,#080c0bbd,transparent 77%)}
+.g4 .wash{background:linear-gradient(20deg,#180500ef 4%,transparent 51%)}
+.g4 .feature{bottom:86px;top:auto;transform:skewX(-12deg);left:126px}
+.g4 .headline{letter-spacing:-5px;font-size:149px;margin:25px 0 31px;line-height:1.01;text-shadow:0 6px 14px #21090265}
+.g4 .headline em{color:#ff7934}.g4 .tag,.g4 .lower{color:#fff}
+.g4 .tag:before{background:repeating-linear-gradient(90deg,#ff7733 0px 18px,transparent 18px 25px);height:23px;width:93px}
+.g5 .headline{font-weight:700;line-height:.83;letter-spacing:-.08em;font-size:137px;transform:rotate(-6deg);color:#fff1c6;text-shadow:0 10px 0 #122776;-webkit-text-stroke:10px #132c82;paint-order:stroke fill;margin:34px 0 66px}
+.g5 .headline em{color:#ffda51;font-size:129px}
+.g5 .tag{color:#142d86;background:#ffda51;display:inline-flex;transform:rotate(-6deg);padding:12px 26px;letter-spacing:.1em;border-radius:44px;font-weight:800}
+.g5 .tag:before{display:none}.g5 .feature{left:77px;top:48%}
+.g5 .lower,.g5 .id .seal{color:#102574;font-weight:800}.g5 .lower b{background:#102574}
+.g5 .wash{background:linear-gradient(90deg,#ffe9bdad,transparent 47%)}
+.g6 .headline,.g8 .headline,.g9 .headline,.g10 .headline{text-align:center}
+:is(.g6,.g8,.g9,.g10) .tag,:is(.g6,.g8,.g9,.g10) .lower{justify-content:center}
+:is(.g6,.g8,.g9,.g10) .tag:before{display:none}
+.g6 .feature{left:110px;top:51%}
+.g6 .wash{background:linear-gradient(90deg,#061d17c9,#091b1782 32%,transparent 65%),linear-gradient(0deg,#030b06a6,transparent 43%)}
+.g6 .headline{color:var(--prime);font-weight:600;line-height:.94;letter-spacing:-.055em;margin-bottom:18px}
+.g6 .headline i{font:italic 66px/.87 'Bodoni Moda';margin-bottom:15px}
+.g6 .headline em{font-size:186px}
+.g6 .headline svg,.g9 .headline svg,.g8 .headline svg,.g10 .headline svg{display:block;margin:10px auto 0}
+.g7 .wash{background:linear-gradient(90deg,#1124399c,transparent 73%),linear-gradient(0deg,#10293fa8,transparent 38%)}
+.g7 .headline{font-weight:700;font-size:181px;line-height:.97;letter-spacing:-6px}
+.g7 .headline em{color:white}.g7 .tag{font:600 23px/1.2 'IBM Plex Mono';background:#ff6233;color:#141b23;padding:10px 16px;width:max-content}
+.g7 .tag:before{display:none}
+.g7 .motif{color:#e6f8ff;opacity:.66}
+.g8 .wash{background:linear-gradient(90deg,#2a160995,transparent 65%),linear-gradient(0deg,#30130877,transparent 31%)}
+.g8 .feature{left:79px;top:43%}.g8 .tag{color:#ffebc9}
+.g8 .headline{font-size:176px;letter-spacing:.018em;line-height:1;color:var(--prime);font-weight:400;text-shadow:0 5px 0 #4c2518;margin:26px 0 18px}
+.g8 .headline em{font-size:86px;color:#fff0cc;letter-spacing:-.02em}
+.g8 .tag,.g8 .lower{font-family:'Barlow Condensed';font-size:25px}
+.g9 .wash{background:linear-gradient(90deg,#031811e6,transparent 65%)}
+.g9 .headline{font-size:148px;font-weight:500;line-height:.95;letter-spacing:.01em;margin:27px 0 16px}
+.g9 .headline em{font-weight:700;font-size:173px;letter-spacing:.035em}
+.g9 .headline svg{color:#ddbb75;margin-top:22px}
+.g9 .tag{color:#f7d59b}.g9 .feature{top:49%}
+.g10 .wash{background:linear-gradient(90deg,#2c080ee8,#35091774 34%,transparent 65%)}
+.g10 .feature{left:116px}
+.g10 .headline{font-size:172px;color:#ffe1b3;margin:40px 0 19px;letter-spacing:-.084em}
+.g10 .headline i{font-style:italic;font-size:82px;letter-spacing:-.06em}
+.g10 .headline svg{width:353px;margin-top:20px}
+.g10 .motif{opacity:.51;width:800px;mask-image:none}
+.palace{width:685px;height:840px;border-radius:48% 48% 0 0;border:1px solid currentColor;outline:1px solid currentColor;outline-offset:14px;position:absolute;left:44px;top:106px}
+.g11 .headline{font-size:148px;font-weight:400;letter-spacing:-.078em;line-height:.88}
+.g11 .headline em{color:white}
+.g11 .feature{top:59%;left:96px}
+.g11 .tag:before{background:repeating-linear-gradient(-60deg,#ffcf46 0 12px,transparent 12px 20px);height:19px;width:87px}
+.g11 .wash{background:linear-gradient(90deg,#07212ccf,#06212a77 35%,transparent 68%)}

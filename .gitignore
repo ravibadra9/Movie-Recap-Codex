@@ -34,3 +34,9 @@
 !/recap_kit/branding/romance-recap-room.png
 !/recap_kit/branding/horror-recap-room.png
 !/recap_kit/branding/sci-fi-recap-vault.png
+
+!/recap_kit/vanthorn/
+!/recap_kit/vanthorn/**
+**/__pycache__/
+*.mp3
+*.wav
