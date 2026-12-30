@@ -138,11 +138,7 @@ Before release, check the joined opening muted and with audio. Identify the firs
 
 ## V. Choose the opening for each film
 This section takes precedence over earlier opening, intro and first-minute timing defaults.
-For each new film, collect only three choices together. Ask only for missing answers, accepting them with the path.
-1. Channel name (Romance Recap Room, Horror Recap Room, Sci-Fi Recap Vault, or Custom with exact name and logo).
-2. Total runtime including intro and any highlight (specific target or Auto under rule 59).
-3. With highlight or Without highlight.
-Reuse a matching preset automatically. For a custom channel request only the missing name or logo, never guess from genre or reuse another film's identity. Continue setup and analysis while waiting. Resolve the selection before scripting, recording or rendering. Follow sections V and W and read CREATOR_GUIDE.md before scripting.
+Follow section Z1 for one-time logo setup and automatic production choices. Read CREATOR_GUIDE.md before scripting. Skip thumbnails under section X.
 
 With highlight
 - Build a film-specific trailer of at least one minute, aiming near 60 seconds. Open immediately on the strongest spoiler-safe 2-3 seconds from the supplied feature. At 25 fps use 50-75 frames, never over 75 for any movie shot. No logo or greeting before the hook.
@@ -167,20 +163,19 @@ Use CREATOR_GUIDE.md in both modes. Give every recap a specific narrator opinion
 
 Plan original situational humor and test roast alternatives before TTS. Tease denial and affection warmly in romance, use restrained relief around safe moments in horror, and leave room for visual gags in comedy. Follow the current scene in mixed genres. Protect vulnerable moments and real danger. No joke quota. Verify performance and audience perspective under P4, E3 and A4 with timecoded evidence. Measure actual audience response separately when data is available.
 
-## X. Thumbnail selection for every movie
-1. After reviewing the full source, extract four or five distinct original frames from that film in either opening mode. Choose clear expressions, meaningful action and a strong mobile composition. For romance look for chemistry or anticipation, for sci-fi an unusual discovery or sense of scale, and for horror a readable threat or reaction. Adapt to the actual film.
-2. Show the creator all four or five unenhanced previews together with stable numbers and source timestamps. Save the original frames and their mapping privately. Ask which one to lock. This happens after intake. Continue independent recap work while waiting.
-3. Wait for an explicit choice for this film and this set. Never infer approval from silence, a recommendation or an earlier project. If the choice is ambiguous, clarify before enhancement. If the creator rejects the set, offer a fresh shortlist.
-4. Use the locked source frame as the image reference for ChatGPT image enhancement. Enhance only that selection. Preserve identity, expressions and the actual event. Improve framing, light, contrast and clarity without inventing a scene. Check the result against the selected original and at phone size before delivering the 16:9 thumbnail privately. Keep frames, approvals and thumbnails out of Git. No automatic publication.
+## X. Thumbnails off by default
+Skip thumbnail shortlists, selection questions, enhancement and delivery for every future recap. Only create a thumbnail when explicitly requested. Internal video review frames remain mandatory.
 
 ## Y. Linux and 8 GB cloud computers
 Use bash setup.sh and the local .venv/bin/python on Linux. Check the actual workspace, CPU quota, memory limit, disk and encoder before a full film. Run the offline benchmark on a new host. Keep raw footage and secrets private. A Windows path cannot be read from a separate VM.
-Use RECAP_LOW_RAM=1 on small hosts. Process one part at a time, stream frames, and close transcription models before starting FFmpeg. Use CPU int8 transcription if CUDA is unavailable. Avoid loading the entire film or running a second render. Use the same settings for all parts. After interruption check the saved plan, inputs and review hashes before reusing a completed part. Rebuild incomplete or changed parts. Do not mark an editorial check passed based on a benchmark or decode alone. All checks in T and the thumbnail selection in X still apply.
+Use RECAP_LOW_RAM=1 on small hosts. Process one part at a time, stream frames, and close transcription models before starting FFmpeg. Use CPU int8 transcription if CUDA is unavailable. Avoid loading the entire film or running a second render. Use the same settings for all parts. After interruption check the saved plan, inputs and review hashes before reusing a completed part. Rebuild incomplete or changed parts. Do not mark an editorial check passed based on a benchmark or decode alone. All checks in T still apply.
 
 ## Z. Vanthorn locked format (creator approved 2026-12-30; overrides every conflicting rule above)
 
 ### Z1. Start without extra explanation
-When the creator sends a film path, start. Defaults unless the creator says otherwise: with highlight, runtime Auto (about 13-15 minutes), channel by the film's main genre (romance: Romance Recap Room, horror: Horror Recap Room, sci-fi: Sci-Fi Recap Vault; ask only if none of the three fits). State the defaults in the first short reply. A trailer file is optional. Thumbnail selection (section X) still needs the creator's pick. Voice comes from ELEVENCHIME_API_KEY and ELEVENCHIME_VOICE_ID; ask only if one is missing.
+Start on receipt of a film path. The only routine setup question is for the creator's logo. Check the supplied files and saved branding first. If absent, ask once at initial setup and continue independent work. Save the verified logo and any supplied channel name privately under the ignored projects/_branding/ directory. Record the prompt there to avoid repeat requests. Reuse that branding across future films until the creator changes it. Never publish the logo. On another PC, reuse a privately transferred branding folder when available.
+Treat routine creative and production choices as approved. Do not pause for channel, runtime, highlight, script, voice style, edit or delivery confirmation. Honor explicit overrides. Default to highlights, Auto runtime (about 13-15 minutes) and genre styling. Use the saved branding first. Without custom branding, use the closest matching preset (Romance Recap Room, Horror Recap Room or Sci-Fi Recap Vault). State defaults briefly. Trailer files are optional. Skip thumbnails under X.
+Keep required AI reviews and technical checks in R through U. Existing spending authorization, privacy and publication limits still apply. Report genuinely missing prerequisites such as ELEVENCHIME_API_KEY or ELEVENCHIME_VOICE_ID privately by name only.
 
 ### Z2. Brand
 Production house: Vanthorn Pictures. Channels and logos: `recap_kit/branding/`. Intro: the approved 8 s `recap_kit/branding/production.mp4`, used unchanged.

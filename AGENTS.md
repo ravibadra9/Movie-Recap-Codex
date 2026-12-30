@@ -4,11 +4,7 @@ Read this file first, then RECAP_RULES.md before starting. Handle setup yourself
 
 When the user sends just a local feature film path (including a quoted path), treat it as a request to start and finish an English recap here. No separate start command needed. Honor explicit requests to discuss or review first. Never replace existing projects. Work inside a fresh projects subfolder per movie. No upload or deletion unless separately requested.
 
-For each new film, collect only three choices together. Ask only for missing answers, accepting them with the path.
-1. Channel name (Romance Recap Room, Horror Recap Room, Sci-Fi Recap Vault, or Custom with exact name and logo).
-2. Total runtime including intro and any highlight (specific target or Auto under rule 59).
-3. With highlight or Without highlight.
-Reuse a matching preset automatically. For a custom channel request only the missing name or logo, never guess from genre or reuse another film's identity. Continue setup and analysis while waiting. Resolve the selection before scripting, recording or rendering. Follow sections V and W and read CREATOR_GUIDE.md before scripting.
+Follow section Z1 for one-time logo setup and automatic production choices. Read CREATOR_GUIDE.md before scripting. Skip thumbnails under section X.
 
 Use the shared 8-second Vanthorn Pictures intro at `recap_kit/branding/production.mp4` once across channels. Place it immediately after the highlight or at 00:00 without one. Set RECAP_CHANNEL explicitly per render process before importing recap_tools. Clear RECAP_LOGO for presets. For a custom channel set RECAP_LOGO to its verified absolute local PNG path. Keep custom assets private under projects/ and preserve the supplied design. Apply section V's silent branded Subscribe prompts in both modes. Use the selected name and matching upper-right logo throughout, including the intro. Apply `disclaimer_vf()` once from frame zero in both modes. The six-second English spoiler and commentary notice runs at 3x for two seconds over the opening. Keep the film, voice and intro at their intended speeds.
 
@@ -19,8 +15,6 @@ Use the shared 8-second Vanthorn Pictures intro at `recap_kit/branding/productio
 5. Perform source and script checks, then review the actual exported video and independently assess story clarity. Follow section R including audible cues, dreams and character mixups. Fix issues and recheck. Label sampled checks honestly. Apply sections S and T before delivery. No separate human sign-off is required. Keep intermediate renders internal unless requested. No claim guarantees.
 
 For new recaps, freeze a clear shot of each main character for the complete spoken introduction. Place the name and short role beside the correct face with a fine leader line. Verify the face manually in group shots. Resume motion after the line. Keep the introduction within three seconds by shortening the script before recording. Place recap labels and figures inside the active picture in open space near the subject, clear of faces, clues, subtitles and black bars. Keep the opening disclaimer and channel branding separate.
-
-For every film follow RECAP_RULES.md section X after source analysis. Show the creator 4 or 5 numbered original movie frames before any thumbnail enhancement. Wait for their explicit selection, then enhance only that frame with ChatGPT. This separate thumbnail decision leaves the three opening questions and video review process unchanged.
 
 ## Shared rules across PCs
 Before a new movie or shared rule edit, if this is the ravibadra9/Movie-Recap-Codex Git checkout on main and the tree is clean, run git pull --ff-only, then reread AGENTS.md and RECAP_RULES.md. If offline, report sync status and continue local work. Never overwrite local changes, reset, force push or silently merge conflicts.
