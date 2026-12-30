@@ -175,7 +175,7 @@ Use RECAP_LOW_RAM=1 on small hosts. Process one part at a time, stream frames, a
 ### Z1. Start without extra explanation
 Start on receipt of a film path. The only routine setup question is for the creator's logo. Check the supplied files and saved branding first. If absent, ask once at initial setup and continue independent work. Save the verified logo and any supplied channel name privately under the ignored projects/_branding/ directory. Record the prompt there to avoid repeat requests. Reuse that branding across future films until the creator changes it. Never publish the logo. On another PC, reuse a privately transferred branding folder when available.
 Treat routine creative and production choices as approved. Do not pause for channel, runtime, highlight, script, voice style, edit or delivery confirmation. Honor explicit overrides. Default to highlights, Auto runtime (about 13-15 minutes) and genre styling. Use the saved branding first. Without custom branding, use the closest matching preset (Romance Recap Room, Horror Recap Room or Sci-Fi Recap Vault). State defaults briefly. Trailer files are optional. Skip thumbnails under X.
-Keep required AI reviews and technical checks in R through U. Existing spending authorization, privacy and publication limits still apply. Report genuinely missing prerequisites such as ELEVENCHIME_API_KEY or ELEVENCHIME_VOICE_ID privately by name only.
+Keep required AI reviews and technical checks in R through U. Existing spending authorization, privacy and publication limits still apply. Report genuinely missing prerequisites such as ELEVENCHIME_API_KEY privately by name only. The voice is already chosen in Z9.
 
 ### Z2. Brand
 Production house: Vanthorn Pictures. Channels and logos: `recap_kit/branding/`. Intro: the approved 8 s `recap_kit/branding/production.mp4`, used unchanged.
@@ -205,4 +205,13 @@ No score meters, love meters, A/B guess or poll screens, mid-video questions, wo
 
 ### Z8. Honesty
 Short cuts, commentary, music or design never guarantee fair use or avoid copyright claims. Say so once when relevant and do not promise it. Sections R, S and T still apply before calling a video final; if a full audiovisual review cannot be done, say so plainly and call the file a review copy.
+
+### Z9. Narrator voice: male only (locked)
+Every narration line (disclaimer, highlight, recap, spoiler card and subscribe line) uses one male voice. Never use a female voice.
+- Service: ElevenChime TTS, `POST https://elevenchimetts.com/api/tts`
+- provider: `elevenlabs`
+- model_id: `eleven_v4`
+- voice_id: `6889b623662160e2caad5daf`
+- settings: stability 0.52, similarity_boost 0.8, style 0.45, speed 1.0 (the disclaimer is sped to 3x afterwards)
+This replaces the voice audition and "set a voice ID" steps in AGENTS.md and rules 17, 47, 57 and 60. The API key stays private in ELEVENCHIME_API_KEY and is never committed. The voice belongs to the creator's ElevenChime account: if the service rejects this ID on another account, do not switch silently; tell the creator, and only use another male American English voice. ELEVENCHIME_VOICE_ID may override the ID only when the creator asks for a different male voice.
 

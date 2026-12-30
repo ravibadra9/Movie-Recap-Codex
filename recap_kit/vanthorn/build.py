@@ -4,7 +4,7 @@
   python recap_kit/vanthorn/build.py projects/<name> --cards    voice + held character frames only
 
 projects/<name>/project.py holds everything film-specific (start from project_template.py).
-Voice comes from ELEVENCHIME_API_KEY and ELEVENCHIME_VOICE_ID in the environment; lines are cached by text.
+Male narrator voice and model are fixed below (Z9); the key comes from ELEVENCHIME_API_KEY. Lines are cached by text.
 """
 import hashlib, importlib.util, json, os, re, subprocess, sys, time, wave
 import urllib.request as ur
@@ -29,6 +29,8 @@ def cfg(name, default=None):
     return getattr(P, name, default)
 
 
+# Narrator: male voice only (RECAP_RULES.md Z9)
+MODEL_ID, VOICE_ID = "eleven_v4", "6889b623662160e2caad5daf"
 W, H, FPS, SR = 1920, 1080, 25, 48000
 PH, BAR = 804, 138                                  # every film picture: same height, equal black bars
 OUT, VO = PROJECT / "build", PROJECT / "voiceover"
@@ -72,11 +74,11 @@ def tts(text):
     path = VO / (hashlib.sha1(text.encode()).hexdigest()[:12] + ".mp3")
     if path.exists():
         return path, 0
-    key, voice = os.getenv("ELEVENCHIME_API_KEY"), os.getenv("ELEVENCHIME_VOICE_ID")
-    if not key or not voice:
-        sys.exit("Set ELEVENCHIME_API_KEY and ELEVENCHIME_VOICE_ID in the environment")
+    key, voice = os.getenv("ELEVENCHIME_API_KEY"), os.getenv("ELEVENCHIME_VOICE_ID") or VOICE_ID
+    if not key:
+        sys.exit("Set ELEVENCHIME_API_KEY in the environment")
     time.sleep(3)
-    body = dict(provider="elevenlabs", model_id="eleven_v4", voice_id=voice, text=text, stability=.52, similarity_boost=.8, style=.45, speed=1.0)
+    body = dict(provider="elevenlabs", model_id=MODEL_ID, voice_id=voice, text=text, stability=.52, similarity_boost=.8, style=.45, speed=1.0)
     req = ur.Request("https://elevenchimetts.com/api/tts", json.dumps(body).encode(), {"x-api-key": key, "Content-Type": "application/json"})
     for attempt in range(8):
         try:

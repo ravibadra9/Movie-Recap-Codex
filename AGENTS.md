@@ -1,5 +1,5 @@
 # Movie recap workspace
-**Current locked format: RECAP_RULES.md section Z (Vanthorn).** Where Z conflicts with anything below or with earlier rule sections (opening order, disclaimer, black bars, music, character intros, renderer, defaults), Z wins. Render with `recap_kit/vanthorn/build.py`.
+**Current locked format: RECAP_RULES.md section Z (Vanthorn).** Where Z conflicts with anything below or with earlier rule sections (opening order, disclaimer, black bars, music, character intros, renderer, defaults), Z wins. Render with `recap_kit/vanthorn/build.py`. Narrator is male only: model `eleven_v4`, voice_id `6889b623662160e2caad5daf` (Z9), no audition needed.
 Read this file first, then RECAP_RULES.md before starting. Handle setup yourself on the first movie path. Do not require a separate setup message. This file and sections O through Y govern new work over conflicting historical instructions. Reply to the creator in short Hinglish. Deliver English narration and packaging.
 
 When the user sends just a local feature film path (including a quoted path), treat it as a request to start and finish an English recap here. No separate start command needed. Honor explicit requests to discuss or review first. Never replace existing projects. Work inside a fresh projects subfolder per movie. No upload or deletion unless separately requested.

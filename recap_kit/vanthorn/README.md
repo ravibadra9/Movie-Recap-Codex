@@ -17,7 +17,9 @@ First use on a new machine:
 python -m pip install -r requirements.txt
 ```
 
-Set `ELEVENCHIME_API_KEY` and `ELEVENCHIME_VOICE_ID` privately in the environment. They are never stored in this repository.
+Narrator: **male voice only**. ElevenChime, model `eleven_v4`, voice_id `6889b623662160e2caad5daf` (rule Z9).
+
+Set `ELEVENCHIME_API_KEY` privately in the environment. It is never stored in this repository.
 FFmpeg and ffprobe must be installed. The browser for the design screens is Edge if present, otherwise Playwright installs Chromium.
 
 Tested state: the Romance look and music were approved on a sample. The other genre looks and music moods exist but have not been approved on a render.
